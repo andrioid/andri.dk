@@ -11,7 +11,12 @@ import { setLayout } from "./src/lib/remark-default-layout";
 
 export default defineConfig({
 	site: "https://andri.dk/",
-	integrations: [react(), mdx(), icon(), sitemap()],
+	integrations: [
+		react(),
+		mdx(),
+		icon(),
+		sitemap({ customSitemaps: ["https://andri.dk/sitemap-blog.xml"] }),
+	],
 	trailingSlash: "ignore",
 	redirects: {
 		"/using": { status: 301, destination: "/uses" },

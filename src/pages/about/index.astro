@@ -1,0 +1,16 @@
+---
+import Layout from "~/layouts/Layout.astro";
+import PageContainer from "~/layouts/page-container.astro";
+import ReadingSheet from "~/layouts/reading-sheet.astro";
+import { resumeRaw } from "~/lib/cv";
+
+const { name, label } = resumeRaw.basics;
+---
+
+<Layout title="About" description={label}>
+	<PageContainer>
+		<ReadingSheet title={name} description={label}>
+			{/* Biography to be written by Andri; reuse only existing facts for now. */}
+		</ReadingSheet>
+	</PageContainer>
+</Layout>

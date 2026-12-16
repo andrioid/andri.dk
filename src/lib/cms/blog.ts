@@ -21,5 +21,6 @@ export async function getPost(
 	slug: string,
 ): Promise<CollectionEntry<"blog"> | null> {
 	const ccItem = await getEntry("blog", slug);
+	if (ccItem?.data.draft && !IS_DEV) return null;
 	return ccItem ?? null;
 }
