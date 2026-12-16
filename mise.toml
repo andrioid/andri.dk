@@ -1,6 +1,6 @@
 [tools]
 node = "lts"
-"ubi:linebender/resvg" = { version = "latest", exe = "resvg" }
+"github:linebender/resvg" = "latest"
 
 [task_config]
 includes = ["scripts", "tasks"]
