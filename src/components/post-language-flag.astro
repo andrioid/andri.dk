@@ -1,0 +1,23 @@
+---
+import { t, type Locale } from "~/lib/i18n";
+
+interface Props {
+	language: Locale;
+	large?: boolean;
+}
+
+const { language, large = false } = Astro.props;
+const label =
+	language !== "en" && t(Astro.locals.locale, `post.language.${language}`);
+---
+
+{label && (
+	<img
+		src={`/img/flag-${language}.svg`}
+		alt={label}
+		title={label}
+		width={large ? 36 : 27}
+		height={large ? 24 : 18}
+		class="rounded-sm"
+	/>
+)}
