@@ -1,18 +1,18 @@
-import { BundledLanguage, BundledTheme, HighlighterGeneric } from "shiki";
-import { container, ContainerNode, text } from "takumi-js/helpers";
+import type { BundledLanguage, BundledTheme, HighlighterGeneric } from "shiki";
+import { container, type ContainerNode, text } from "takumi-js/helpers";
 
 const DEFAULT_FONT_SIZE = 32;
 const DEFAULT_LINE_HEIGHT = 1.3;
 
 export function codesnippetToImageContainer({
 	code,
-	description,
+	compact = false,
 	lang,
 	theme = "github-dark",
 	highlighter,
 }: {
 	code: string;
-	description?: string;
+	compact?: boolean;
 	lang: BundledLanguage;
 	theme?: string;
 	highlighter: HighlighterGeneric<BundledLanguage, BundledTheme>;
@@ -30,10 +30,11 @@ export function codesnippetToImageContainer({
 			flexDirection: "column",
 			width: "100%",
 			height: "100%",
-			fontSize: DEFAULT_FONT_SIZE,
+			fontSize: compact ? 28 : DEFAULT_FONT_SIZE,
 			lineHeight: DEFAULT_LINE_HEIGHT,
 			fontFamily: "Source Code Pro",
 			whiteSpace: "pre",
+			overflow: "hidden",
 			flexGrow: 1,
 			flexBasis: 0,
 			// Lines that overflow the bottom wrap into a second column; the gap
@@ -43,13 +44,15 @@ export function codesnippetToImageContainer({
 			minHeight: 0,
 			columnGap: "10em",
 			borderRadius: "1rem",
-			padding: "2rem",
+			padding: compact ? "1.25rem" : "2rem",
 			border: "0.1rem solid rgba(255,255,255,0.2)",
 		},
 		children: tokens.map((line) =>
 			container({
 				style: {
 					display: "block",
+					overflow: "hidden",
+					textOverflow: "ellipsis",
 					minHeight: "1em",
 					width: "100%",
 				},
@@ -63,7 +66,9 @@ export function codesnippetToImageContainer({
 		),
 	});
 
-	const root = container({
+	if (compact) return codeContainer;
+
+	return container({
 		style: {
 			color: fg,
 			backgroundColor: bg,
@@ -74,17 +79,6 @@ export function codesnippetToImageContainer({
 			padding: "2rem",
 			backgroundImage: "linear-gradient(to bottom, #033359ff, black)",
 		},
-		children: description
-			? [
-					text(description, {
-						color: "#e5e7eb",
-						fontSize: 30,
-						marginBottom: "1.5rem",
-					}),
-					codeContainer,
-				]
-			: [codeContainer],
+		children: [codeContainer],
 	});
-
-	return root;
 }

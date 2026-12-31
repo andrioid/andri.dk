@@ -2,11 +2,18 @@ import type { CollectionEntry } from "astro:content";
 import { site } from "~/constants";
 import { dateToIsoDate } from "~/lib/date-utils";
 
-export function OgPostCard({ post }: { post: CollectionEntry<"blog"> }) {
-	const { date, description, tags, title } = post.data;
+type PostProps = { post: CollectionEntry<"blog">; compact?: boolean };
+
+export function OgPostCard({ post, compact = false }: PostProps) {
+	const { date, description, title } = post.data;
+
 	return (
 		<div
-			tw="w-full h-full flex flex-col justify-between text-white px-16 py-12"
+			tw={
+				compact
+					? "w-full h-full flex flex-col text-white px-12 py-8 gap-5"
+					: "w-full h-full flex flex-col justify-between text-white px-16 py-12"
+			}
 			style={{
 				backgroundImage:
 					"linear-gradient(115deg, #071426, #0b223c 65%, #103e65)",
@@ -32,11 +39,11 @@ export function OgPostCard({ post }: { post: CollectionEntry<"blog"> }) {
 				<span tw="font-bold">andri.dk</span>
 				<span tw="text-2xl text-slate-300">{dateToIsoDate(date)}</span>
 			</div>
-			<div tw="flex flex-col gap-6">
+			<div tw={compact ? "flex flex-col gap-2" : "flex flex-col gap-6"}>
 				<h1
 					tw="m-0 font-bold tracking-tight"
 					style={{
-						fontSize: title.length > 50 ? 62 : 72,
+						fontSize: compact ? 48 : title.length > 50 ? 62 : 72,
 						lineHeight: 1.05,
 					}}
 				>
@@ -44,29 +51,31 @@ export function OgPostCard({ post }: { post: CollectionEntry<"blog"> }) {
 				</h1>
 				<p
 					tw="m-0 text-slate-300"
-					style={{ fontSize: 34, lineHeight: 1.3 }}
+					style={{ fontSize: compact ? 28 : 34, lineHeight: 1.3 }}
 				>
 					{description}
 				</p>
 			</div>
-			<div
-				tw="flex items-center justify-between pt-7"
-				style={{ borderTop: "1px solid rgba(255,255,255,0.22)" }}
-			>
-				<div tw="flex items-center gap-4 text-3xl font-semibold">
-					<img
-						src="avatar"
-						alt="avatar"
-						tw="h-16 w-16 rounded-full"
-					/>
-					{site.author}
+			{!compact && (
+				<div
+					tw="flex items-center justify-between pt-7"
+					style={{ borderTop: "1px solid rgba(255,255,255,0.22)" }}
+				>
+					<div tw="flex items-center gap-4 text-3xl font-semibold">
+						<img
+							src="avatar"
+							alt="avatar"
+							tw="h-16 w-16 rounded-full"
+						/>
+						{site.author}
+					</div>
+					<div tw="flex gap-5 text-2xl" style={{ color: "#8acdff" }}>
+						{post.data.tags?.map((tag) => (
+							<span key={tag}>#{tag}</span>
+						))}
+					</div>
 				</div>
-				<div tw="flex gap-5 text-2xl" style={{ color: "#8acdff" }}>
-					{tags?.map((tag) => (
-						<span key={tag}>#{tag}</span>
-					))}
-				</div>
-			</div>
+			)}
 		</div>
 	);
 }
