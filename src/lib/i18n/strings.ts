@@ -111,7 +111,8 @@ const da = {
 	"post.failed": "Kopiering mislykkedes",
 	"post.close": "Luk",
 	"post.zoom": "Forstør billede",
-	"post.thanks": "Tak fordi du læste med!",
+	"post.thanks":
+		"Tak for at læse det jeg skriver. Jeg skriver selv mine artikler, uden AI hjælp og værdsætter dit feedback.",
 } satisfies Record<StringKey, string>;
 
 const is = {
