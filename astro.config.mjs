@@ -7,6 +7,7 @@ import tailwindcss from "@tailwindcss/vite";
 import icon from "astro-icon";
 import { defineConfig } from "astro/config";
 import remarkEmbedImages from "remark-embed-images";
+import { blogEmbeds } from "./src/lib/remark-blog-embeds";
 import { setLayout } from "./src/lib/remark-default-layout";
 
 export default defineConfig({
@@ -23,7 +24,9 @@ export default defineConfig({
 	},
 	markdown: {
 		drafts: true,
-		processor: unified({ remarkPlugins: [remarkEmbedImages, setLayout] }),
+		processor: unified({
+			remarkPlugins: [remarkEmbedImages, setLayout, blogEmbeds],
+		}),
 		shikiConfig: { theme: "github-dark" },
 	},
 	vite: {

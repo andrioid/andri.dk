@@ -1,0 +1,161 @@
+---
+import { t } from "~/lib/i18n";
+const { locale } = Astro.locals;
+---
+
+<div
+	class="markdown blog-content"
+	data-zoom={t(locale, "post.zoom")}
+	data-copy={t(locale, "post.copy")}
+	data-copied={t(locale, "post.copied")}
+	data-failed={t(locale, "post.failed")}
+>
+	<slot />
+</div>
+<dialog
+	id="blog-image"
+	class="fixed inset-0 m-auto max-h-none max-w-none cursor-zoom-out bg-transparent backdrop:bg-slate-950/90"
+	aria-label={t(locale, "post.zoom")}
+	lang={locale}
+>
+	<button class="block cursor-zoom-out" aria-label={t(locale, "post.close")}>
+		<img alt="" class="max-h-[94dvh] max-w-[96vw] object-contain" />
+	</button>
+</dialog>
+
+<script>
+	const content = document.querySelector<HTMLElement>(".blog-content")!;
+	const dialog = document.querySelector<HTMLDialogElement>("#blog-image")!;
+	const preview = dialog.querySelector("img")!;
+	dialog.addEventListener("click", () => dialog.close());
+	for (const image of content.querySelectorAll<HTMLImageElement>(
+		":scope > figure > img",
+	)) {
+		const button = document.createElement("button");
+		button.type = "button";
+		button.setAttribute("aria-haspopup", "dialog");
+		button.className = "mx-auto block max-w-full cursor-zoom-in";
+		button.setAttribute(
+			"aria-label",
+			[
+				content.dataset.zoom,
+				image.alt || image.nextElementSibling?.textContent,
+			]
+				.filter(Boolean)
+				.join(" — "),
+		);
+		image.replaceWith(button);
+		button.append(image);
+		button.onclick = () => {
+			preview.src = image.src;
+			preview.alt = image.alt;
+			dialog.showModal();
+		};
+	}
+	for (const block of content.querySelectorAll<HTMLElement>("figure > pre")) {
+		const bar = document.createElement("div");
+		bar.className = "code-bar";
+		bar.textContent = block.parentElement?.dataset.filename ?? "";
+		const button = document.createElement("button");
+		button.type = "button";
+		button.lang = document.documentElement.lang;
+		button.setAttribute("aria-live", "polite");
+		const { copy, copied, failed } = content.dataset;
+		button.textContent = copy!;
+		button.onclick = async () => {
+			try {
+				await navigator.clipboard.writeText(block.textContent ?? "");
+				button.textContent = copied!;
+			} catch {
+				button.textContent = failed!;
+			}
+			window.setTimeout(() => (button.textContent = copy!), 2000);
+		};
+		bar.append(button);
+		block.before(bar);
+	}
+</script>
+
+<style is:global>
+	.blog-content {
+		--gutter: max(1.25rem, (100% - var(--container-measure)) / 2);
+		& > * {
+			margin-inline: var(--gutter);
+		}
+		& > :first-child {
+			margin-top: 0;
+		}
+		& > :last-child {
+			margin-bottom: 0;
+		}
+		h2 {
+			border: 0;
+			padding: 0;
+			font-size: 1.625rem;
+			font-weight: 650;
+			letter-spacing: -0.03em;
+		}
+		code:not(pre code) {
+			font-size: 0.875em;
+			color: #075985;
+			background: #edf6fd;
+			border: none;
+		}
+		& > :is(figure, video, pre) {
+			display: block;
+			margin: 1.5rem 0 2rem;
+			padding: 1.25rem max(1.25rem, (100% - 53rem) / 2);
+			background: #f3f6fa;
+		}
+		& > video {
+			width: 100%;
+		}
+		& > figure + :is(h2, h3) {
+			margin-top: 3rem;
+		}
+		& > figure img {
+			margin: 0 auto;
+			border: 0;
+			border-radius: 0.375rem;
+			box-shadow: none;
+		}
+		figcaption {
+			text-align: left;
+			color: #51657a;
+		}
+		figure > pre {
+			background-color: #081b30 !important;
+			margin: 0;
+			border: 0;
+			border-radius: 0.375rem;
+		}
+		.code-bar {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			padding: 0 1rem;
+			gap: 1rem;
+			overflow-wrap: anywhere;
+			background: #102840;
+			color: #e0f2fe;
+			font: 0.8125rem var(--font-mono);
+			border-radius: 0.375rem 0.375rem 0 0;
+			button {
+				min-height: 2.25rem;
+				flex-shrink: 0;
+				cursor: pointer;
+				font-family: var(--font-sans);
+				margin-left: auto;
+			}
+			button:hover {
+				text-decoration: underline;
+			}
+			& + pre {
+				border-radius: 0 0 0.375rem 0.375rem;
+			}
+		}
+		& > table {
+			width: calc(100% - 2 * var(--gutter));
+		}
+	}
+</style>
