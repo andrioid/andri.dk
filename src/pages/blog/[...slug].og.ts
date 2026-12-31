@@ -25,6 +25,7 @@ export async function GET({ params }: { params: Params }) {
 		if (snippet[0].code.length > post.body.length * 0.5) {
 			return await codesnippetResponse({
 				code: snippet[0].code,
+				description: post.data.description,
 				lang: snippet[0].lang,
 				renderer: takumiRenderer,
 			});

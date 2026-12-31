@@ -6,11 +6,13 @@ const DEFAULT_LINE_HEIGHT = 1.3;
 
 export function codesnippetToImageContainer({
 	code,
+	description,
 	lang,
 	theme = "github-dark",
 	highlighter,
 }: {
 	code: string;
+	description?: string;
 	lang: BundledLanguage;
 	theme?: string;
 	highlighter: HighlighterGeneric<BundledLanguage, BundledTheme>;
@@ -72,7 +74,16 @@ export function codesnippetToImageContainer({
 			padding: "2rem",
 			backgroundImage: "linear-gradient(to bottom, #033359ff, black)",
 		},
-		children: [codeContainer],
+		children: description
+			? [
+					text(description, {
+						color: "#e5e7eb",
+						fontSize: 30,
+						marginBottom: "1.5rem",
+					}),
+					codeContainer,
+				]
+			: [codeContainer],
 	});
 
 	return root;

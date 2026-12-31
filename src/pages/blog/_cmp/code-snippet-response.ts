@@ -4,16 +4,19 @@ import { highlighter, loadLang } from "./takumi";
 
 export async function codesnippetResponse({
 	code,
+	description,
 	lang,
 	renderer = new Renderer(),
 }: {
 	code: string;
+	description: string;
 	lang: string;
 	theme?: string;
 	renderer: Renderer;
 }): Promise<Response> {
 	const root = codesnippetToImageContainer({
 		code,
+		description,
 		lang: (await loadLang(lang)) as any, // this comes from markdown
 		highlighter,
 	});
