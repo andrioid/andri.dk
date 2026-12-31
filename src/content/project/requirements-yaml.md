@@ -1,5 +1,7 @@
 ---
 title: requirements-yaml
+category: tools
+icon: file-description
 github: andrioid/requirements-yaml
 tags: [ai, processes]
 url: https://www.skills.sh/andrioid/requirements-yaml/requirements-yaml

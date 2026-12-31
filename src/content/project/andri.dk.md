@@ -1,5 +1,7 @@
 ---
 title: andri.dk
+category: apps
+icon: world
 tags: [astro, react, typescript]
 github: andrioid/andri.dk
 ---

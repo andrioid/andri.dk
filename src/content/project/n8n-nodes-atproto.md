@@ -1,5 +1,7 @@
 ---
 title: n8n-nodes-atproto
+category: tools
+icon: affiliate
 github: andrioid/n8n-nodes-atproto
 tags: [n8n, atproto, typescript]
 ---

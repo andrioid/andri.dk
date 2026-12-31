@@ -1,5 +1,7 @@
 ---
 title: Eventpuffin
+category: apps
+icon: calendar-event
 url: https://eventpuffin.com
 ---
 

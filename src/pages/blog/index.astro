@@ -1,40 +1,81 @@
 ---
-import Container from "~/components/container.astro";
-import PageHeader from "~/components/page-header.astro";
-import PostCard from "~/components/post-card.astro";
-import Layout from "~/layouts/Layout.astro";
-import PageContainer from "~/layouts/page-container.astro";
+import { Icon } from "astro-icon/components";
+import IndexLayout from "~/layouts/index-layout.astro";
 import { getPosts } from "~/lib/cms";
 import { isReadable, t } from "~/lib/i18n";
 
 const { locale } = Astro.locals;
-const allPosts = await getPosts();
+const posts = await getPosts();
+const years = Map.groupBy(posts, (post) => post.data.date.getUTCFullYear());
+const day = new Intl.DateTimeFormat(locale, {
+	month: "short",
+	day: "numeric",
+	timeZone: "UTC",
+});
+const feed = locale === "en" ? "/rss.xml" : `/rss.${locale}.xml`;
 ---
 
-<Layout
-	title="Blog"
-	description="Posts about building software, infrastructure and the web."
+<IndexLayout
+	title={t(locale, "blog.title")}
+	description={t(locale, "blog.intro")}
+	search={t(locale, "blog.search")}
+	groupLabel={t(locale, "blog.years")}
+	tagLabel={t(locale, "blog.topics")}
 >
-	<PageContainer>
-		<Container class="pb-16">
-			<PageHeader
-				title={t(locale, "blog.title")}
-				description={t(locale, "blog.intro")}
-			/>
-			<div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-				{allPosts.map(({ data: p, ...post }) => (
-					<PostCard
-						title={p.title}
-						id={post.id}
-						description={p.description}
-						tags={p.tags}
-						date={p.date}
-						draft={p.draft}
-						language={p.language}
-						expanded={isReadable(p.language, Astro.locals)}
-					/>
-				))}
-			</div>
-		</Container>
-	</PageContainer>
-</Layout>
+	<a
+		slot="action"
+		href={feed}
+		class="inline-flex items-center gap-2 text-sm font-semibold text-sky-700"
+	>
+		<Icon name="tabler:rss" class="size-4" />
+		RSS
+	</a>
+	{Array.from(years, ([year, entries]) => (
+		<section>
+			<h2>{year}</h2>
+			{entries.map(({ id, data }) => (
+				<article
+					class="relative sm:grid sm:grid-cols-[7rem_1fr] sm:items-baseline"
+					data-tags={JSON.stringify(data.tags)}
+				>
+					<time
+						datetime={data.date.toISOString()}
+						class="mb-1 block text-xs text-slate-600 tabular-nums sm:mb-0 sm:text-sm"
+					>
+						{day.format(data.date)}
+					</time>
+					<div>
+						<h3 lang={data.language}>
+							<a
+								href={`/blog/${id}/`}
+								class="after:absolute after:inset-0"
+							>
+								{data.title}
+							</a>
+							{data.language !== "en" && (
+								<span class="ml-2 rounded bg-sky-50 px-2 py-1 align-middle text-xs font-medium text-sky-800 uppercase">
+									{data.language}
+								</span>
+							)}
+							{data.draft && (
+								<span class="ml-2 text-xs text-amber-800">
+									Draft
+								</span>
+							)}
+						</h3>
+						{isReadable(data.language, Astro.locals) ? (
+							<p lang={data.language}>{data.description}</p>
+						) : (
+							<details class="relative mt-2">
+								<summary class="w-fit cursor-pointer text-sm text-sky-700">
+									{t(locale, "post.showDescription")}
+								</summary>
+								<p lang={data.language}>{data.description}</p>
+							</details>
+						)}
+					</div>
+				</article>
+			))}
+		</section>
+	))}
+</IndexLayout>
