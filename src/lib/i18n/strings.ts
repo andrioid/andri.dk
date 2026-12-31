@@ -46,6 +46,7 @@ const en = {
 	"index.reset": "Clear filters",
 	"index.results": "Results",
 
+	"post.draft": "Draft",
 	"post.showDescription": "Show description",
 	"post.minutes": "min read",
 	"post.copy": "Copy",
@@ -102,6 +103,7 @@ const da = {
 	"index.reset": "Ryd filtre",
 	"index.results": "Resultater",
 
+	"post.draft": "Kladde",
 	"post.showDescription": "Vis beskrivelse",
 	"post.minutes": "min. læsetid",
 	"post.copy": "Kopiér",
@@ -156,6 +158,7 @@ const is = {
 	"index.reset": "Hreinsa síur",
 	"index.results": "Niðurstöður",
 
+	"post.draft": "Drög",
 	"post.showDescription": "Sýna lýsingu",
 	"post.minutes": "mín. lestur",
 	"post.copy": "Afrita",

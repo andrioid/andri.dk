@@ -45,24 +45,26 @@ const feed = locale === "en" ? "/rss.xml" : `/rss.${locale}.xml`;
 						{day.format(data.date)}
 					</time>
 					<div>
-						<h3 lang={data.language}>
-							<a
-								href={`/blog/${id}/`}
-								class="after:absolute after:inset-0"
-							>
-								{data.title}
-							</a>
+						<div class="flex flex-wrap items-center gap-2">
+							<h3 lang={data.language}>
+								<a
+									href={`/blog/${id}/`}
+									class="after:absolute after:inset-0"
+								>
+									{data.title}
+								</a>
+							</h3>
 							{data.language !== "en" && (
-								<span class="ml-2 rounded bg-sky-50 px-2 py-1 align-middle text-xs font-medium text-sky-800 uppercase">
+								<span class="rounded bg-sky-50 px-2 py-1 align-middle text-xs font-medium text-sky-800 uppercase">
 									{data.language}
 								</span>
 							)}
 							{data.draft && (
-								<span class="ml-2 text-xs text-amber-800">
-									Draft
+								<span class="text-xs text-amber-800">
+									{t(locale, "post.draft")}
 								</span>
 							)}
-						</h3>
+						</div>
 						{isReadable(data.language, Astro.locals) ? (
 							<p lang={data.language}>{data.description}</p>
 						) : (

@@ -108,7 +108,11 @@ const control =
 						article.dataset.tags ?? "[]",
 					);
 					for (const topic of topics) tags.add(topic);
-					const text = [article.textContent, ...topics]
+					const content = Array.from(
+						article.querySelectorAll("h3, p, time"),
+						(node) => node.textContent.trim(),
+					);
+					const text = [name, ...content, ...topics]
 						.join(" ")
 						.toLowerCase();
 					return { article, topics, text };
