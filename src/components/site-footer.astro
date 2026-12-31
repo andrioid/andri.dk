@@ -158,7 +158,7 @@ const heading = "text-sm font-semibold tracking-wide text-sky-200 uppercase";
 						href={`/lang?set=${l}&next=${encodeURIComponent(here)}`}
 						lang={l}
 						title={languages[l]}
-						aria-label={languages[l]}
+						aria-label={`${l.toUpperCase()} – ${languages[l]}`}
 						aria-current={l === locale ? "true" : undefined}
 						class:list={[
 							"inline-flex min-h-11 items-center gap-2 rounded-md px-2.5 font-semibold uppercase underline-offset-4 transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-sky-300 motion-reduce:transition-none",

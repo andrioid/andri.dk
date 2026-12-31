@@ -128,10 +128,12 @@ const structuredData = {
 						: t(language, "post.thanks")}
 				</p>
 				{someLinks.atUri && (
-					<BlueSkyInteractions
-						client:only="react"
-						atUri={someLinks.atUri}
-					/>
+					<div class="mt-6">
+						<BlueSkyInteractions
+							client:only="react"
+							atUri={someLinks.atUri}
+						/>
+					</div>
 				)}
 			</footer>
 		</article>
