@@ -1,7 +1,7 @@
 ---
 title: "2026 i bagspejlet i IT-branchen"
 date: "2026-12-31"
-description: "2026 har været et omfattende år i tech-branchen og her er nogle af mine tanker omkring det."
+description: "Det sidste år har været omfattende i tech-branchen og her er nogle af mine tanker omkring det"
 language: da
 tags: ["personal"]
 ---
