@@ -48,6 +48,8 @@ const en = {
 
 	"post.draft": "Draft",
 	"post.showDescription": "Show description",
+	"post.language.da": "In Danish",
+	"post.language.is": "In Icelandic",
 	"post.minutes": "min read",
 	"post.copy": "Copy",
 	"post.copied": "Copied",
@@ -105,6 +107,8 @@ const da = {
 
 	"post.draft": "Kladde",
 	"post.showDescription": "Vis beskrivelse",
+	"post.language.da": "På dansk",
+	"post.language.is": "På islandsk",
 	"post.minutes": "min. læsetid",
 	"post.copy": "Kopiér",
 	"post.copied": "Kopieret",
@@ -161,6 +165,8 @@ const is = {
 
 	"post.draft": "Drög",
 	"post.showDescription": "Sýna lýsingu",
+	"post.language.da": "Á dönsku",
+	"post.language.is": "Á íslensku",
 	"post.minutes": "mín. lestur",
 	"post.copy": "Afrita",
 	"post.copied": "Afritað",
