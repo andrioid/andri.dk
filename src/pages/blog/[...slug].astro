@@ -2,13 +2,12 @@
 // Find all blog posts to generate
 import { render } from "astro:content";
 import { BlueSkyInteractions } from "~/components/bluesky-interactions";
-import Tag from "~/components/tag.astro";
+import BlogContent from "~/components/blog-content.astro";
 import { site } from "~/constants";
 import Layout from "~/layouts/Layout.astro";
 import PageContainer from "~/layouts/page-container.astro";
-import ReadingSheet from "~/layouts/reading-sheet.astro";
 import { getPost } from "~/lib/cms";
-import { formatDate } from "~/lib/i18n";
+import { formatDate, t } from "~/lib/i18n";
 import { socialLinks } from "./_cmp/social-links-n8n";
 
 const { slug } = Astro.params;
@@ -26,6 +25,12 @@ if (!post) {
 }
 const { date, title, description, tags, language } = post.data;
 const { Content } = (await render(post)) ?? {};
+
+const { locale } = Astro.locals;
+const WORDS_PER_MINUTE = 200;
+const words = post.body?.match(/\S+/g)?.length ?? 0;
+const minutes =
+	words < WORDS_PER_MINUTE ? 0 : Math.ceil(words / WORDS_PER_MINUTE);
 
 const someLinks = await socialLinks(slug);
 const canonicalUrl = new URL(`/blog/${slug}/`, Astro.site).href;
@@ -66,62 +71,71 @@ const structuredData = {
 			set:html={JSON.stringify(structuredData).replaceAll("<", "\\u003c")}
 		/>
 	</Fragment>
-	<PageContainer>
-		<article lang={language}>
-			<ReadingSheet
-				title={title}
-				description={description}
-				breadcrumb={{ href: "/blog/", label: "Blog" }}
-			>
-				<div
-					slot="meta"
-					class="mt-5 flex flex-wrap items-center gap-x-3 gap-y-2"
+	<PageContainer blogPost>
+		<article
+			lang={language}
+			class="py-8 font-normal text-gray-800 sm:py-12"
+		>
+			<header class="mx-auto mb-8 w-[min(40rem,100%-2.5rem)]">
+				<a
+					href="/blog/"
+					lang={locale}
+					class="mb-6 inline-flex items-center gap-2 text-sm font-semibold text-sky-700 hover:underline"
 				>
-					<span class="text-sm text-slate-500">
-						By{" "}
-						<a
-							href="/about/"
-							rel="author"
-							class="underline underline-offset-4"
-						>
-							{site.author}
-						</a>
-					</span>
-					<time
-						datetime={date.toISOString()}
-						class="text-sm text-slate-500"
+					<span aria-hidden="true">←</span>
+					{t(locale, "home.allPosts")}
+				</a>
+				<h1 class="text-[2.0625rem] leading-[1.1] font-bold tracking-[-0.04em] text-balance wrap-anywhere text-slate-900 sm:text-[2.75rem]">
+					{title}
+				</h1>
+				<p class="mt-4 text-lg leading-normal text-slate-600 sm:text-[1.3125rem]">
+					{description}
+				</p>
+				<div
+					class="mt-5 flex flex-wrap items-center gap-2 text-xs text-slate-600 sm:text-sm"
+					lang={locale}
+				>
+					<a
+						href="/about/"
+						rel="author"
+						class="font-semibold text-slate-800 hover:underline"
 					>
-						{formatDate(date, Astro.locals.locale)}
+						{site.author}
+					</a>
+					<span aria-hidden="true">·</span>
+					<time datetime={date.toISOString()}>
+						{formatDate(date, locale)}
 					</time>
-					{tags && tags.length > 0 && (
-						<div class="flex flex-wrap gap-2">
-							{tags.map((t) => (
-								<Tag tag={t} />
-							))}
-						</div>
+					{minutes > 0 && (
+						<span class="hidden sm:inline">
+							· {minutes} {t(locale, "post.minutes")}
+						</span>
 					)}
+					{tags?.map((tag) => (
+						<span class="rounded bg-sky-50 px-2 py-1 text-xs font-medium text-sky-800">
+							{tag}
+						</span>
+					))}
 				</div>
-
-				<div class="markdown">{Content && <Content />}</div>
-
-				<footer class="mt-10 border-t border-slate-200 pt-6">
-					<p class="text-base font-light text-slate-600 italic">
-						Thank you for reading my blog-post. I write my own
-						articles (typos and all), like a damn monkey without any
-						artificial intelligence help. If you enjoyed it, or even
-						if you hated it. I'd appreciate the feedback.
-					</p>
-
-					{someLinks.atUri && (
-						<div class="mt-6">
-							<BlueSkyInteractions
-								client:only="react"
-								atUri={someLinks.atUri ?? ""}
-							/>
-						</div>
-					)}
-				</footer>
-			</ReadingSheet>
+			</header>
+			<BlogContent>
+				<Content />
+			</BlogContent>
+			<footer class="mx-auto mt-10 w-[min(40rem,100%-2.5rem)] border-t border-slate-200 pt-6">
+				<p class="text-[0.9375rem] leading-relaxed text-slate-600 italic">
+					{minutes > 0 && language === "en"
+						? "Thank you for reading my blog-post. I write my own articles (typos and all), like a damn monkey without any artificial intelligence help. If you enjoyed it, or even if you hated it. I'd appreciate the feedback."
+						: t(language, "post.thanks")}
+				</p>
+				{someLinks.atUri && (
+					<div class="mt-6">
+						<BlueSkyInteractions
+							client:only="react"
+							atUri={someLinks.atUri}
+						/>
+					</div>
+				)}
+			</footer>
 		</article>
 	</PageContainer>
 </Layout>

@@ -7,9 +7,10 @@ import andratar from "../../public/img/coffee-art.jpg";
 
 type Props = {
 	isHome?: boolean;
+	blogPost?: boolean;
 };
 
-const { isHome = false } = Astro.props;
+const { isHome = false, blogPost = false } = Astro.props;
 
 // A rail is a full-height fixed panel beside the page, not a column inside it.
 const hasRail = Astro.slots.has("rail");
@@ -28,7 +29,7 @@ const hasRail = Astro.slots.has("rail");
 		hasRail && "lg:pr-[23rem] xl:pr-[26rem]",
 	]}
 >
-	<Container as="header" class="py-4">
+	<Container as="header" class={blogPost ? "py-4 sm:py-5" : "py-4"}>
 		<nav
 			class:list={[
 				"flex items-center gap-4",
@@ -60,11 +61,11 @@ const hasRail = Astro.slots.has("rail");
 		</nav>
 	</Container>
 
-	<main class="grow">
+	<main class:list={["grow", blogPost && "bg-white"]}>
 		<slot />
 	</main>
 
-	<SiteFooter />
+	<SiteFooter blogPost={blogPost} />
 </div>
 
 {hasRail && (

@@ -34,6 +34,13 @@ const en = {
 		"Notes on building software, infrastructure and the web, going back to 2019.",
 
 	"post.showDescription": "Show description",
+	"post.minutes": "min read",
+	"post.copy": "Copy",
+	"post.copied": "Copied",
+	"post.failed": "Copy failed",
+	"post.close": "Close",
+	"post.zoom": "Enlarge image",
+	"post.thanks": "Thanks for reading!",
 };
 
 export type StringKey = keyof typeof en;
@@ -70,6 +77,13 @@ const da = {
 		"Noter om at bygge software, infrastruktur og web, helt tilbage fra 2019.",
 
 	"post.showDescription": "Vis beskrivelse",
+	"post.minutes": "min. læsetid",
+	"post.copy": "Kopiér",
+	"post.copied": "Kopieret",
+	"post.failed": "Kopiering mislykkedes",
+	"post.close": "Luk",
+	"post.zoom": "Forstør billede",
+	"post.thanks": "Tak fordi du læste med!",
 } satisfies Record<StringKey, string>;
 
 const is = {
@@ -104,6 +118,13 @@ const is = {
 		"Pælingar um hugbúnaðargerð, innviði og vefinn, allt frá 2019.",
 
 	"post.showDescription": "Sýna lýsingu",
+	"post.minutes": "mín. lestur",
+	"post.copy": "Afrita",
+	"post.copied": "Afritað",
+	"post.failed": "Afritun mistókst",
+	"post.close": "Loka",
+	"post.zoom": "Stækka mynd",
+	"post.thanks": "Takk fyrir að lesa!",
 } satisfies Record<StringKey, string>;
 
 export const STRINGS = { en, da, is };
