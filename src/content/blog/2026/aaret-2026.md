@@ -1,5 +1,5 @@
 ---
-title: "2026 i bagspejlet i IT-branchen"
+title: "IT 2026 i bagspejlet"
 date: "2026-12-31"
 description: "Det sidste år har været omfattende i tech-branchen og her er nogle af mine tanker omkring det"
 language: da
