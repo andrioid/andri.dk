@@ -1,5 +1,7 @@
 ---
 title: Gastro
+category: libraries
+icon: code
 tags: [go, templates, ssr]
 github: andrioid/gastro
 ---

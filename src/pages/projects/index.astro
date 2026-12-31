@@ -1,27 +1,43 @@
 ---
 import { getCollection } from "astro:content";
-import Container from "~/components/container.astro";
-import PageHeader from "~/components/page-header.astro";
-import ProjectCard from "~/components/project-card.astro";
-import Layout from "~/layouts/Layout.astro";
-import PageContainer from "~/layouts/page-container.astro";
+import { Icon } from "astro-icon/components";
+import ProjectRow from "~/components/project-row.astro";
+import { identities } from "~/constants";
+import IndexLayout from "~/layouts/index-layout.astro";
+import { t } from "~/lib/i18n";
 
-const allProjects = await getCollection("project");
-const filtered = allProjects.filter((p) => !p.data.hidden);
+const { locale } = Astro.locals;
+const projects = await getCollection("project", ({ data }) => !data.hidden);
+const categories = ["apps", "tools", "libraries"] as const;
+const link =
+	"inline-flex items-center gap-1.5 text-sm font-semibold text-sky-700";
 ---
 
-<Layout title="Projects" description="Things I have built and maintain.">
-	<PageContainer>
-		<Container class="pb-16">
-			<PageHeader
-				title="Projects"
-				description="Things I have built and maintain, with the public repos behind them."
-			/>
-			<div class="grid gap-4 md:grid-cols-2">
-				{filtered.map((project) => (
-					<ProjectCard project={project} />
+<IndexLayout
+	title={t(locale, "nav.projects")}
+	description={t(locale, "projects.intro")}
+	search={t(locale, "projects.search")}
+	groupLabel={t(locale, "projects.categories")}
+	tagLabel={t(locale, "projects.tags")}
+>
+	<a
+		slot="action"
+		href={`https://github.com/${identities.github}`}
+		class={link}
+	>
+		<Icon name="tabler:brand-github" class="size-5" />
+		GitHub
+	</a>
+	{categories.map((category) => {
+		const entries = projects.filter((p) => p.data.category === category);
+		if (!entries.length) return null;
+		return (
+			<section>
+				<h2>{t(locale, `projects.${category}`)}</h2>
+				{entries.map((project) => (
+					<ProjectRow project={project} />
 				))}
-			</div>
-		</Container>
-	</PageContainer>
-</Layout>
+			</section>
+		);
+	})}
+</IndexLayout>

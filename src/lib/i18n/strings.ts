@@ -30,9 +30,23 @@ const en = {
 	"home.skills": "Skills",
 
 	"blog.title": "Blog",
-	"blog.intro":
-		"Notes on building software, infrastructure and the web, going back to 2019.",
+	"blog.intro": "Notes on building software, infrastructure and the web.",
+	"blog.search": "Search posts",
+	"blog.years": "All years",
+	"blog.topics": "All topics",
+	"projects.intro":
+		"Apps, tools and libraries I’ve built for work and for fun.",
+	"projects.search": "Search projects",
+	"projects.categories": "All categories",
+	"projects.tags": "All tags",
+	"projects.apps": "Apps & sites",
+	"projects.tools": "Developer tools",
+	"projects.libraries": "Libraries & frameworks",
+	"index.empty": "No matches found.",
+	"index.reset": "Clear filters",
+	"index.results": "Results",
 
+	"post.draft": "Draft",
 	"post.showDescription": "Show description",
 	"post.minutes": "min read",
 	"post.copy": "Copy",
@@ -73,9 +87,23 @@ const da = {
 	"home.skills": "Kompetencer",
 
 	"blog.title": "Blog",
-	"blog.intro":
-		"Noter om at bygge software, infrastruktur og web, helt tilbage fra 2019.",
+	"blog.intro": "Noter om at bygge software, infrastruktur og web.",
+	"blog.search": "Søg i indlæg",
+	"blog.years": "Alle år",
+	"blog.topics": "Alle emner",
+	"projects.intro":
+		"Apps, værktøjer og biblioteker, jeg har bygget til arbejde og for sjov.",
+	"projects.search": "Søg i projekter",
+	"projects.categories": "Alle kategorier",
+	"projects.tags": "Alle tags",
+	"projects.apps": "Apps og hjemmesider",
+	"projects.tools": "Udviklerværktøjer",
+	"projects.libraries": "Biblioteker og frameworks",
+	"index.empty": "Ingen resultater.",
+	"index.reset": "Ryd filtre",
+	"index.results": "Resultater",
 
+	"post.draft": "Kladde",
 	"post.showDescription": "Vis beskrivelse",
 	"post.minutes": "min. læsetid",
 	"post.copy": "Kopiér",
@@ -114,9 +142,23 @@ const is = {
 	"home.skills": "Hæfni",
 
 	"blog.title": "Blogg",
-	"blog.intro":
-		"Pælingar um hugbúnaðargerð, innviði og vefinn, allt frá 2019.",
+	"blog.intro": "Pælingar um hugbúnaðargerð, innviði og vefinn.",
+	"blog.search": "Leita í færslum",
+	"blog.years": "Öll ár",
+	"blog.topics": "Öll efni",
+	"projects.intro":
+		"Forrit, verkfæri og söfn sem ég hef búið til fyrir vinnuna og mér til gamans.",
+	"projects.search": "Leita í verkefnum",
+	"projects.categories": "Allir flokkar",
+	"projects.tags": "Öll merki",
+	"projects.apps": "Forrit og vefsíður",
+	"projects.tools": "Þróunarverkfæri",
+	"projects.libraries": "Söfn og forritunargrindur",
+	"index.empty": "Engar niðurstöður.",
+	"index.reset": "Hreinsa síur",
+	"index.results": "Niðurstöður",
 
+	"post.draft": "Drög",
 	"post.showDescription": "Sýna lýsingu",
 	"post.minutes": "mín. lestur",
 	"post.copy": "Afrita",

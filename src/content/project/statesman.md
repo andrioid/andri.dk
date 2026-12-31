@@ -1,5 +1,7 @@
 ---
 title: Statesman
+category: libraries
+icon: sitemap
 tags: [go, fsm, statecharts, statemachines]
 github: andrioid/statesman
 ---

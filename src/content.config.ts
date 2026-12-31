@@ -32,6 +32,8 @@ const projectCollection = defineCollection({
 	}),
 	schema: z.object({
 		title: z.string(),
+		category: z.enum(["apps", "tools", "libraries"]).default("apps"),
+		icon: z.string().default("box"),
 		yearStart: z.number().optional(),
 		yearEnd: z.number().optional(),
 		status: z

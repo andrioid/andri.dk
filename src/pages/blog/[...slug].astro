@@ -6,18 +6,22 @@ import BlogContent from "~/components/blog-content.astro";
 import { site } from "~/constants";
 import Layout from "~/layouts/Layout.astro";
 import PageContainer from "~/layouts/page-container.astro";
-import { getPost } from "~/lib/cms";
+import { getPost, getPosts } from "~/lib/cms";
 import { formatDate, t } from "~/lib/i18n";
 import { socialLinks } from "./_cmp/social-links-n8n";
 
 const { slug } = Astro.params;
 if (!slug) {
-	//return Astro.redirect("/404");
 	throw new Error("Missing param slug");
 }
 
 const post = await getPost(slug);
 if (!post) {
+	// Only redirect real archive folders. Unknown articles still return 404.
+	const prefix = slug.replace(/\/+$/, "") + "/";
+	if ((await getPosts()).some(({ id }) => id.startsWith(prefix))) {
+		return Astro.redirect("/blog/");
+	}
 	return new Response(null, {
 		status: 404,
 		statusText: "Not found",
@@ -71,7 +75,7 @@ const structuredData = {
 			set:html={JSON.stringify(structuredData).replaceAll("<", "\\u003c")}
 		/>
 	</Fragment>
-	<PageContainer blogPost>
+	<PageContainer whiteMain>
 		<article
 			lang={language}
 			class="py-8 font-normal text-gray-800 sm:py-12"

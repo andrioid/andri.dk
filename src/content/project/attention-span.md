@@ -1,5 +1,7 @@
 ---
 title: Attention Span
+category: tools
+icon: focus-2
 github: andrioid/paseo-attention-span
 tags: [paseo, github, typescript]
 url: https://paseo.sh/plugins/andrioid/attention-span

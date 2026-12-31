@@ -1,5 +1,7 @@
 ---
 title: Vacation Planner
+category: apps
+icon: map-2
 tags: [vacation, personal-software]
 url: https://trip.andri.dk
 ---
