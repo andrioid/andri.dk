@@ -2,23 +2,20 @@ import type { CollectionEntry } from "astro:content";
 import { site } from "~/constants";
 import { dateToIsoDate } from "~/lib/date-utils";
 
-/** Trace both letter bowls with the same curves so the wave reads as “aó”. */
+/** One continuous cursive stroke, lifting the pen only for the acute accent. */
 function wavePath(i: number) {
-	const inset = i * 4;
-	const bowl = (x: number) => `
-		C ${x + inset} ${15 + i * 5} ${x + 115 - inset} ${-5 + i * 5} ${x + 92 - inset} 68
-		C ${x + 70} ${145 - i * 5} ${x + inset} ${145 - i * 5} ${x + inset} 94`;
-
-	return `M 100 -40
-		C 180 ${-80 + i * 30} 340 ${220 - i * 18} ${395 + inset} 94
-		${bowl(395)}
-		M ${502 - inset} 30
-		C ${472 - inset} 143 510 ${137 - i * 4} ${528 + inset} 94
-		${bowl(528)}
-		M ${577 + i * 3} 13 l 25 -26
-		M ${620 - inset} 68
-		C 647 ${180 - i * 12} 735 ${65 + i * 7} 890 ${108 + i * 9}
-		S 1100 180 1260 130`;
+	return `M 80 -40
+		C 200 ${-45 + i * 36} 276 ${205 - i * 15} 400 66
+		C 448 12 490 22 482 49
+		C 471 16 418 34 398 86
+		C 374 148 443 146 492 32
+		C 447 166 486 143 553 58
+		C 580 24 561 24 536 72
+		C 494 155 598 137 613 61
+		C 624 5 546 31 589 64
+		C 655 115 728 ${128 - i * 6} 890 ${108 + i * 6}
+		S 1100 180 1260 130
+		M 580 12 l 27 -23`;
 }
 
 type PostProps = { post: CollectionEntry<"blog">; compact?: boolean };
@@ -45,17 +42,22 @@ export function OgPostCard({ post, compact = false }: PostProps) {
 				fill="none"
 				stroke="#59b4ff"
 				strokeWidth="2"
-				opacity="0.38"
+				strokeLinecap="round"
+				opacity="0.43"
 			>
 				<g
 					transform={
 						compact
-							? "translate(165 12) scale(0.53)"
+							? "translate(165 13) scale(0.53)"
 							: "translate(-40 20) scale(0.88)"
 					}
 				>
-					{Array.from({ length: compact ? 4 : 7 }, (_, i) => (
-						<path key={i} d={wavePath(compact ? i * 2 : i)} />
+					{Array.from({ length: compact ? 4 : 6 }, (_, i) => (
+						<path
+							transform={`translate(${(compact ? i * 2 : i) * 3} ${i * 1.2})`}
+							key={i}
+							d={wavePath(compact ? i * 2 : i)}
+						/>
 					))}
 				</g>
 			</svg>
