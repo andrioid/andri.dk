@@ -1,6 +1,5 @@
 ---
 // Find all blog posts to generate
-import { Icon } from "astro-icon/components";
 import { render } from "astro:content";
 import { BlueSkyInteractions } from "~/components/bluesky-interactions";
 import BlogContent from "~/components/blog-content.astro";
@@ -126,25 +125,47 @@ const structuredData = {
 							· {minutes} {t(locale, "post.minutes")}
 						</span>
 					)}
-					{projects.map(({ project, path }) => (
-						<a
-							href={path}
-							class="inline-flex items-center gap-1 font-semibold text-sky-700 hover:underline"
-						>
-							<Icon
-								name={`tabler:${project.data.icon}`}
-								class="size-4"
-							/>
-							{project.data.title}
-							<span aria-hidden="true">→</span>
-						</a>
-					))}
 					{tags?.map((tag) => (
 						<span class="rounded bg-sky-50 px-2 py-1 text-xs font-medium text-sky-800">
 							{tag}
 						</span>
 					))}
 				</div>
+				{projects.length > 0 && (
+					<nav
+						lang={locale}
+						aria-labelledby="post-projects"
+						class="mt-2.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-[13px] leading-6 text-slate-600 sm:gap-x-3.5 sm:text-sm sm:leading-6"
+					>
+						<span id="post-projects">
+							{t(
+								locale,
+								projects.length === 1
+									? "post.project"
+									: "nav.projects",
+							)}
+						</span>
+						{/* Clip the leading separator on each wrapped line. */}
+						<ul class="flex max-w-full flex-wrap gap-x-4 gap-y-1 overflow-clip sm:gap-x-7">
+							{projects.map(({ project, path }) => (
+								<li class="relative">
+									<span
+										aria-hidden="true"
+										class="absolute -left-2 -translate-x-1/2 text-slate-400 sm:-left-3.5"
+									>
+										·
+									</span>
+									<a
+										href={path}
+										class="inline-block font-semibold text-sky-700 underline-offset-4 hover:underline focus-visible:underline focus-visible:-outline-offset-1"
+									>
+										{project.data.title}
+									</a>
+								</li>
+							))}
+						</ul>
+					</nav>
+				)}
 			</header>
 			<BlogContent>
 				<Content />

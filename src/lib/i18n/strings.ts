@@ -48,6 +48,7 @@ const en = {
 	"index.results": "Results",
 
 	"post.draft": "Draft",
+	"post.project": "Project",
 	"post.showDescription": "Show description",
 	"post.language.da": "In Danish",
 	"post.language.is": "In Icelandic",
@@ -108,6 +109,7 @@ const da = {
 	"index.results": "Resultater",
 
 	"post.draft": "Kladde",
+	"post.project": "Projekt",
 	"post.showDescription": "Vis beskrivelse",
 	"post.language.da": "På dansk",
 	"post.language.is": "På islandsk",
@@ -167,6 +169,7 @@ const is = {
 	"index.results": "Niðurstöður",
 
 	"post.draft": "Drög",
+	"post.project": "Verkefni",
 	"post.showDescription": "Sýna lýsingu",
 	"post.language.da": "Á dönsku",
 	"post.language.is": "Á íslensku",
