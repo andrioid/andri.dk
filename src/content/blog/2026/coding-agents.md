@@ -2,6 +2,7 @@
 title: "Software Engineering with Coding Agents"
 description: "How I work with coding agents day to day: giving them context, verifying their work, picking models and harnesses, and running them safely."
 date: "2026-11-02"
+projects: [firebender]
 tags: [ai, security]
 ---
 This advise and opinions are based on my experience. Yours may differ,  but I hope you find it valuable nonetheless. 
