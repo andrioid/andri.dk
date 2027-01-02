@@ -1,6 +1,9 @@
 ---
 title: Couch Defense
 category: apps
+status: active
+yearStart: 2026
+monthStart: 12
 icon: device-gamepad-2
 url: https://cd.scrolls.org
 tags: [game, tower-defense, co-op]

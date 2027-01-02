@@ -2,41 +2,68 @@
 import { render, type CollectionEntry } from "astro:content";
 import ProjectLinks from "~/components/project-links.astro";
 import { projectPath } from "~/lib/cms/projects";
+import { t } from "~/lib/i18n";
 
 interface Props {
 	project: CollectionEntry<"project">;
 	dark?: boolean;
 }
 const { project, dark = false } = Astro.props;
-const { title, description, tags } = project.data;
+const { locale } = Astro.locals;
+const { title, description, tags, status, yearStart } = project.data;
 const path = projectPath(project);
 const Content = description ? null : (await render(project)).Content;
 ---
 
 <div class="space-y-2" lang="en">
-	<h3
-		class:list={[
-			"flex min-h-8 items-center",
-			dark && "text-lg leading-snug font-medium text-white",
-		]}
-	>
-		{path ? (
-			<a
-				href={path}
-				class="inline-flex items-center gap-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
-			>
-				{title}{" "}
-				<span
-					aria-hidden="true"
-					class={dark ? "text-sky-300" : "text-link"}
+	<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
+		<h3
+			class:list={[
+				"flex min-h-8 items-center",
+				dark && "text-lg leading-snug font-medium text-white",
+			]}
+		>
+			{path ? (
+				<a
+					href={path}
+					class="inline-flex items-center gap-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
 				>
-					→
-				</span>
-			</a>
-		) : (
-			title
+					{title}{" "}
+					<span
+						aria-hidden="true"
+						class={dark ? "text-sky-300" : "text-link"}
+					>
+						→
+					</span>
+				</a>
+			) : (
+				title
+			)}
+		</h3>
+		{!dark && status && (
+			<span
+				lang={locale}
+				class="inline-flex items-center gap-1.5 text-xs font-medium text-muted"
+			>
+				<span
+					class:list={[
+						"size-2 rounded-full",
+						{
+							active: "bg-emerald-600 dark:bg-emerald-400",
+							paused: "bg-amber-500",
+							archived: "bg-slate-400",
+						}[status],
+					]}
+				></span>
+				{t(locale, `projects.${status}`)}
+			</span>
 		)}
-	</h3>
+		{!dark && status === "active" && yearStart && (
+			<span lang={locale} class="ml-auto text-sm text-muted">
+				{t(locale, "projects.since")} <time>{yearStart}</time>
+			</span>
+		)}
+	</div>
 	<div
 		class:list={[
 			"[&_a]:underline [&_a]:underline-offset-4",
@@ -51,16 +78,18 @@ const Content = description ? null : (await render(project)).Content;
 	{tags && tags.length > 0 && (
 		<div class="flex flex-wrap gap-1.5">
 			{tags.toSorted().map((tag) => (
-				<span
+				<a
+					href={`/projects/?tag=${encodeURIComponent(tag)}`}
+					data-tag={tag}
 					class:list={[
-						"rounded px-2 py-1 text-xs font-medium",
+						"rounded px-2 py-1 text-xs font-medium hover:underline underline-offset-2 aria-current:underline",
 						dark
 							? "bg-white/10 text-sky-100"
 							: "bg-panel text-muted",
 					]}
 				>
 					{tag}
-				</span>
+				</a>
 			))}
 		</div>
 	)}

@@ -1,6 +1,9 @@
 ---
 title: Attention Span
 category: tools
+status: active
+yearStart: 2026
+monthStart: 10
 icon: focus-2
 github: andrioid/paseo-attention-span
 tags: [paseo, github, typescript]

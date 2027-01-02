@@ -1,6 +1,9 @@
 ---
 title: requirements-yaml
 category: tools
+status: active
+yearStart: 2026
+monthStart: 7
 icon: file-description
 github: andrioid/requirements-yaml
 tags: [ai, processes]

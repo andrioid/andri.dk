@@ -9,7 +9,16 @@ import { t } from "~/lib/i18n";
 
 const { locale } = Astro.locals;
 const projects = await getCollection("project", ({ data }) => !data.hidden);
-const categories = ["apps", "tools", "libraries"] as const;
+projects.sort(
+	({ data: a }, { data: b }) =>
+		Number(b.status === "active") - Number(a.status === "active") ||
+		(b.yearStart ?? 0) - (a.yearStart ?? 0) ||
+		(b.monthStart ?? 0) - (a.monthStart ?? 0) ||
+		a.title.localeCompare(b.title),
+);
+const groups = Map.groupBy(projects, ({ data }) =>
+	data.status === "active" ? "active" : data.yearStart,
+);
 const link =
 	"inline-flex items-center gap-1.5 text-sm font-semibold text-link hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4";
 ---
@@ -20,6 +29,7 @@ const link =
 >
 	<IndexFilters
 		slot="filters"
+		projects
 		search={t(locale, "projects.search")}
 		groupLabel={t(locale, "projects.categories")}
 		tagLabel={t(locale, "projects.tags")}
@@ -33,16 +43,16 @@ const link =
 		GitHub
 		<Icon name="tabler:arrow-up-right" class="size-4" aria-hidden="true" />
 	</a>
-	{categories.map((category) => {
-		const entries = projects.filter((p) => p.data.category === category);
-		if (!entries.length) return null;
-		return (
-			<section>
-				<h2>{t(locale, `projects.${category}`)}</h2>
-				{entries.map((project) => (
-					<ProjectRow project={project} />
-				))}
-			</section>
-		);
-	})}
+	{Array.from(groups, ([year, entries]) => (
+		<section>
+			<h2>
+				{year === "active"
+					? t(locale, "projects.activeProjects")
+					: (year ?? t(locale, "projects.undated"))}
+			</h2>
+			{entries.map((project) => (
+				<ProjectRow project={project} />
+			))}
+		</section>
+	))}
 </IndexLayout>

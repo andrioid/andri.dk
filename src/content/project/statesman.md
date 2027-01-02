@@ -1,6 +1,9 @@
 ---
 title: Statesman
 category: libraries
+status: paused
+yearStart: 2026
+monthStart: 6
 icon: sitemap
 tags: [go, fsm, statecharts, statemachines]
 github: andrioid/statesman
