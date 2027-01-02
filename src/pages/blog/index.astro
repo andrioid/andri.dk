@@ -30,7 +30,7 @@ const feed = locale === "en" ? "/rss.xml" : `/rss.${locale}.xml`;
 	<a
 		slot="action"
 		href={feed}
-		class="inline-flex items-center gap-2 text-sm font-semibold text-sky-700"
+		class="inline-flex items-center gap-2 text-sm font-semibold text-link"
 	>
 		<Icon name="tabler:rss" class="size-4" />
 		RSS
@@ -45,7 +45,7 @@ const feed = locale === "en" ? "/rss.xml" : `/rss.${locale}.xml`;
 				>
 					<time
 						datetime={post.data.date.toISOString()}
-						class="mb-1 block text-xs text-slate-600 tabular-nums sm:mb-0 sm:text-sm"
+						class="mb-1 block text-xs text-muted tabular-nums sm:mb-0 sm:text-sm"
 					>
 						{day.format(post.data.date)}
 					</time>

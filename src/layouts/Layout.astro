@@ -28,7 +28,19 @@ const canonicalUrl = new URL(canonicalPath, Astro.site).toString();
 <html lang={lang}>
 	<head>
 		<meta charset="UTF-8" />
+		<meta name="color-scheme" content="light dark" />
 		<meta name="viewport" content="width=device-width" />
+		<script is:inline>
+			// Apply the saved scheme before the first paint.
+			try {
+				const theme = localStorage.getItem("theme");
+				if (theme === "light" || theme === "dark") {
+					document.documentElement.dataset.theme = theme;
+				}
+			} catch {
+				// Storage may be disabled. Keep following the device.
+			}
+		</script>
 		<link rel="canonical" href={canonicalUrl} />
 		<meta property="og:title" content={title} />
 		<meta property="og:type" content={ogType} />

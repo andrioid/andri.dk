@@ -11,7 +11,7 @@ const { locale } = Astro.locals;
 const projects = await getCollection("project", ({ data }) => !data.hidden);
 const categories = ["apps", "tools", "libraries"] as const;
 const link =
-	"inline-flex items-center gap-1.5 text-sm font-semibold text-sky-700 hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4";
+	"inline-flex items-center gap-1.5 text-sm font-semibold text-link hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4";
 ---
 
 <IndexLayout

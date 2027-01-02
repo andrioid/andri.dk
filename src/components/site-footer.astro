@@ -20,9 +20,9 @@ const NETWORK_ICON: Record<string, string> = {
 };
 
 interface Props {
-	whiteMain?: boolean;
+	separateFooter?: boolean;
 }
-const { whiteMain } = Astro.props;
+const { separateFooter } = Astro.props;
 const languages = { en: "English", da: "Dansk", is: "Íslenska" };
 const { profiles } = resumeRaw.basics;
 const year = new Date().getFullYear();
@@ -59,7 +59,9 @@ const heading = "text-sm font-semibold tracking-wide text-sky-200 uppercase";
 ---
 
 <footer
-	class={whiteMain ? "bg-linear-to-b from-[#04223d] to-[#000916]" : "mt-12"}
+	class={
+		separateFooter ? "bg-linear-to-b from-[#04223d] to-[#000916]" : "mt-12"
+	}
 >
 	<Container class="border-t border-white/10 py-10 text-sm">
 		<div class="grid gap-8 sm:grid-cols-3">

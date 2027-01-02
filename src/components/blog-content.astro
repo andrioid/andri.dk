@@ -86,15 +86,15 @@ const { locale } = Astro.locals;
 		}
 		code:not(pre code) {
 			font-size: 0.875em;
-			color: #075985;
-			background: #edf6fd;
+			color: var(--color-link-strong);
+			background: var(--color-tint);
 			border: none;
 		}
 		& > :is(figure, video, pre, .gallery) {
 			display: block;
 			margin: 1.5rem 0 2rem;
 			padding: 1.25rem max(1.25rem, (100% - 53rem) / 2);
-			background: #f3f6fa;
+			background: var(--color-subtle);
 		}
 		& > .gallery {
 			display: grid;
@@ -138,7 +138,7 @@ const { locale } = Astro.locals;
 		}
 		figcaption {
 			text-align: left;
-			color: #51657a;
+			color: var(--color-muted);
 		}
 		figure > pre {
 			background-color: #081b30 !important;

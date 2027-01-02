@@ -23,7 +23,7 @@ const related = (await getPosts()).filter((post) =>
 const Content = project.body?.trim() ? (await render(project)).Content : null;
 const measure = "mx-auto w-[min(40rem,100%-2.5rem)]";
 const link =
-	"inline-flex items-center gap-2 text-sm font-semibold text-sky-700 hover:underline underline-offset-4";
+	"inline-flex items-center gap-2 text-sm font-semibold text-link hover:underline underline-offset-4";
 ---
 
 <Layout title={title} description={description}>
@@ -39,7 +39,7 @@ const link =
 		</a>
 		<div
 			slot="icon"
-			class="grid size-10 shrink-0 place-items-center rounded-xl bg-sky-50 text-sky-700 sm:size-14"
+			class="grid size-10 shrink-0 place-items-center rounded-xl bg-tint text-link sm:size-14"
 		>
 			<Icon name={`tabler:${icon}`} class="size-6 sm:size-7" />
 		</div>
@@ -56,7 +56,7 @@ const link =
 
 		{Content && (
 			<div class="mt-8" lang="en">
-				<hr class:list={[measure, "mb-8 border-slate-200"]} />
+				<hr class:list={[measure, "mb-8 border-rule"]} />
 				<BlogContent>
 					<Content />
 				</BlogContent>
@@ -68,18 +68,18 @@ const link =
 				lang={locale}
 				class:list={[
 					measure,
-					"mt-8 border-t border-slate-200 pt-6 sm:mt-11 sm:pt-8",
+					"mt-8 border-t border-rule pt-6 sm:mt-11 sm:pt-8",
 				]}
 			>
-				<h2 class="text-2xl font-semibold tracking-tight text-slate-900">
+				<h2 class="text-2xl font-semibold tracking-tight text-ink-strong">
 					{t(locale, "projects.related")}
 				</h2>
 				<ol class="mt-6">
 					{related.map((post) => (
 						<li class="relative pb-7 pl-6 last:pb-0 sm:pl-7">
-							<article class="relative text-slate-900 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:tracking-tight sm:[&_h3]:text-xl [&_a:hover]:text-sky-700">
+							<article class="relative text-ink-strong [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:tracking-tight sm:[&_h3]:text-xl [&_a:hover]:text-link">
 								<time
-									class="mb-1 block text-sm text-slate-600"
+									class="mb-1 block text-sm text-muted"
 									datetime={post.data.date.toISOString()}
 								>
 									{formatDate(post.data.date, locale)}
@@ -111,11 +111,11 @@ const link =
 		top: calc(0.625rem - 6px);
 		width: 12px;
 		height: 12px;
-		border: 2px solid var(--color-sky-700);
+		border: 2px solid var(--color-link);
 		border-radius: 50%;
 		background: white;
 	}
 	li:last-child::after {
-		background: var(--color-sky-700);
+		background: var(--color-link);
 	}
 </style>

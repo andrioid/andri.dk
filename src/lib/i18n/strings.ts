@@ -8,6 +8,7 @@ const en = {
 	"nav.activity": "Activity",
 	"nav.uses": "Uses",
 	"nav.now": "Now",
+	"nav.darkMode": "Dark mode",
 
 	"footer.site": "Site",
 	"footer.elsewhere": "Elsewhere",
@@ -71,6 +72,7 @@ const da = {
 	"nav.activity": "Aktivitet",
 	"nav.uses": "Værktøjer",
 	"nav.now": "Nu",
+	"nav.darkMode": "Mørk tilstand",
 
 	"footer.site": "Sider",
 	"footer.elsewhere": "Andre steder",
@@ -133,6 +135,7 @@ const is = {
 	"nav.activity": "Virkni",
 	"nav.uses": "Verkfæri",
 	"nav.now": "Núna",
+	"nav.darkMode": "Dökk stilling",
 
 	"footer.site": "Vefurinn",
 	"footer.elsewhere": "Annars staðar",
