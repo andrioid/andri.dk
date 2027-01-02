@@ -10,6 +10,15 @@ import remarkEmbedImages from "remark-embed-images";
 import { blogEmbeds } from "./src/lib/remark-blog-embeds";
 import { setLayout } from "./src/lib/remark-default-layout";
 
+// Let Astro optimize local MDX page images instead of inlining the originals.
+function embedCollectionImages() {
+	const embed = remarkEmbedImages();
+	return (tree, file) => {
+		if (!file.path?.replaceAll("\\", "/").includes("src/pages/"))
+			return embed(tree, file);
+	};
+}
+
 export default defineConfig({
 	site: "https://andri.dk/",
 	integrations: [
@@ -25,7 +34,7 @@ export default defineConfig({
 	markdown: {
 		drafts: true,
 		processor: unified({
-			remarkPlugins: [remarkEmbedImages, setLayout, blogEmbeds],
+			remarkPlugins: [embedCollectionImages, setLayout, blogEmbeds],
 		}),
 		shikiConfig: { theme: "github-dark" },
 	},
