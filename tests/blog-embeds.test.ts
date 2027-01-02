@@ -46,3 +46,12 @@ test("other Markdown pages retain image titles", async () => {
 	assert.match(html, /title="Route"/);
 	assert.doesNotMatch(html, /<figure/);
 });
+
+test("project stories support the same caption and code metadata as posts", async () => {
+	const html = await render(
+		'![Map](/map.png "Route")\n\n```ts title="trip.ts"\nconst a = 1;\n```',
+		"src/content/project/example/index.md",
+	);
+	assert.match(html, /<figcaption>Route<\/figcaption>/);
+	assert.match(html, /<figure data-filename="trip.ts">/);
+});

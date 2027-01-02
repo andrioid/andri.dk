@@ -12,6 +12,7 @@ const blogCollection = defineCollection({
 		// TODO: use z.coerce.date() ?
 		date: z.string().transform((str) => new Date(str)),
 		draft: z.boolean().optional(),
+		projects: z.array(z.string().trim().min(1)).default([]),
 		tags: z.array(z.string()).optional(),
 		description: z.string().min(1),
 		coverImage: z.string().optional(),
@@ -32,6 +33,7 @@ const projectCollection = defineCollection({
 	}),
 	schema: z.object({
 		title: z.string(),
+		description: z.string().trim().min(1).optional(),
 		category: z.enum(["apps", "tools", "libraries"]).default("apps"),
 		icon: z.string().default("box"),
 		yearStart: z.number().optional(),
@@ -44,8 +46,6 @@ const projectCollection = defineCollection({
 		tags: z.array(z.string()).optional(),
 		url: z.url().optional(),
 		hidden: z.boolean().default(false),
-
-		// body is elevator pitch
 	}),
 });
 

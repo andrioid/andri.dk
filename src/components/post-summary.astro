@@ -1,0 +1,36 @@
+---
+import type { CollectionEntry } from "astro:content";
+import PostLanguageFlag from "~/components/post-language-flag.astro";
+import { isReadable, t } from "~/lib/i18n";
+interface Props {
+	post: CollectionEntry<"blog">;
+}
+const { id, data } = Astro.props.post;
+const { locale } = Astro.locals;
+---
+
+<div>
+	<div class="flex flex-wrap items-center gap-2">
+		<h3 lang={data.language}>
+			<a href={`/blog/${id}/`} class="after:absolute after:inset-0">
+				{data.title}
+			</a>
+		</h3>
+		<PostLanguageFlag language={data.language} />
+		{data.draft && (
+			<span class="text-xs text-amber-800">
+				{t(locale, "post.draft")}
+			</span>
+		)}
+	</div>
+	{isReadable(data.language, Astro.locals) ? (
+		<p lang={data.language}>{data.description}</p>
+	) : (
+		<details class="relative mt-2">
+			<summary class="w-fit cursor-pointer text-sm text-sky-700">
+				{t(locale, "post.showDescription")}
+			</summary>
+			<p lang={data.language}>{data.description}</p>
+		</details>
+	)}
+</div>

@@ -1,9 +1,9 @@
 ---
 import { Icon } from "astro-icon/components";
-import PostLanguageFlag from "~/components/post-language-flag.astro";
+import PostSummary from "~/components/post-summary.astro";
 import IndexLayout from "~/layouts/index-layout.astro";
 import { getPosts } from "~/lib/cms";
-import { isReadable, t } from "~/lib/i18n";
+import { t } from "~/lib/i18n";
 
 const { locale } = Astro.locals;
 const posts = await getPosts();
@@ -34,45 +34,18 @@ const feed = locale === "en" ? "/rss.xml" : `/rss.${locale}.xml`;
 	{Array.from(years, ([year, entries]) => (
 		<section>
 			<h2>{year}</h2>
-			{entries.map(({ id, data }) => (
+			{entries.map((post) => (
 				<article
 					class="relative sm:grid sm:grid-cols-[7rem_1fr] sm:items-baseline"
-					data-tags={JSON.stringify(data.tags)}
+					data-tags={JSON.stringify(post.data.tags)}
 				>
 					<time
-						datetime={data.date.toISOString()}
+						datetime={post.data.date.toISOString()}
 						class="mb-1 block text-xs text-slate-600 tabular-nums sm:mb-0 sm:text-sm"
 					>
-						{day.format(data.date)}
+						{day.format(post.data.date)}
 					</time>
-					<div>
-						<div class="flex flex-wrap items-center gap-2">
-							<h3 lang={data.language}>
-								<a
-									href={`/blog/${id}/`}
-									class="after:absolute after:inset-0"
-								>
-									{data.title}
-								</a>
-							</h3>
-							<PostLanguageFlag language={data.language} />
-							{data.draft && (
-								<span class="text-xs text-amber-800">
-									{t(locale, "post.draft")}
-								</span>
-							)}
-						</div>
-						{isReadable(data.language, Astro.locals) ? (
-							<p lang={data.language}>{data.description}</p>
-						) : (
-							<details class="relative mt-2">
-								<summary class="w-fit cursor-pointer text-sm text-sky-700">
-									{t(locale, "post.showDescription")}
-								</summary>
-								<p lang={data.language}>{data.description}</p>
-							</details>
-						)}
-					</div>
+					<PostSummary post={post} />
 				</article>
 			))}
 		</section>
