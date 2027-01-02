@@ -59,17 +59,29 @@ const heading = "text-sm font-semibold tracking-wide text-sky-200 uppercase";
 ---
 
 <footer
-	class={
-		separateFooter ? "bg-linear-to-b from-[#04223d] to-[#000916]" : "mt-12"
-	}
+	class:list={[
+		"bg-linear-to-b from-[#011a33] to-[#000916]",
+		!separateFooter && "mt-12",
+	]}
 >
-	<Container class="border-t border-white/10 py-10 text-sm">
-		<div class="grid gap-8 sm:grid-cols-3">
+	<div class="@container bg-linear-to-b from-[#01091e] to-[#011a33]">
+		<img
+			src="/img/northern-lights.svg"
+			alt=""
+			width="1152"
+			height="260"
+			loading="lazy"
+			class="mx-auto min-h-[162px] w-full max-w-6xl object-cover @min-[72rem]:mask-x-from-80%"
+		/>
+	</div>
+
+	<Container class="py-5 text-sm">
+		<div class="grid grid-cols-2 gap-x-3 gap-y-6 sm:grid-cols-3 sm:gap-6">
 			<nav aria-labelledby="footer-site">
 				<h2 id="footer-site" class={heading}>
 					{t(locale, "footer.site")}
 				</h2>
-				<ul class="mt-3 space-y-2">
+				<ul class="mt-2.5 space-y-5 sm:space-y-3">
 					{SITE.map((item) => (
 						<li>
 							<a class={link} href={item.href}>
@@ -84,12 +96,12 @@ const heading = "text-sm font-semibold tracking-wide text-sky-200 uppercase";
 				<h2 id="footer-elsewhere" class={heading}>
 					{t(locale, "footer.elsewhere")}
 				</h2>
-				<ul class="mt-3 space-y-2">
+				<ul class="mt-2.5 space-y-5 sm:space-y-3">
 					{profiles.map((p) => (
 						<li>
 							<a class={link} href={p.url} rel="me">
 								<Icon
-									class="h-4 w-4 shrink-0"
+									class="h-4 w-4 shrink-0 text-sky-300"
 									name={
 										NETWORK_ICON[p.network] ?? "tabler:link"
 									}
@@ -101,14 +113,14 @@ const heading = "text-sm font-semibold tracking-wide text-sky-200 uppercase";
 				</ul>
 			</nav>
 
-			<div>
+			<div class="col-span-full sm:col-span-1">
 				<h2 class={heading}>{t(locale, "footer.thisSite")}</h2>
-				<ul class="mt-3 space-y-2">
+				<ul class="mt-2.5 flex flex-wrap gap-x-4 gap-y-5 sm:flex-col sm:gap-y-3">
 					{FEEDS.map((feed) => (
 						<li>
 							<a class={link} href={feed.href}>
 								<Icon
-									class="h-4 w-4 shrink-0"
+									class="h-4 w-4 shrink-0 text-sky-300"
 									name="tabler:rss"
 								/>
 								{feed.label}
@@ -117,7 +129,10 @@ const heading = "text-sm font-semibold tracking-wide text-sky-200 uppercase";
 					))}
 					<li>
 						<a class={link} href="/activity.xml">
-							<Icon class="h-4 w-4 shrink-0" name="tabler:rss" />
+							<Icon
+								class="h-4 w-4 shrink-0 text-sky-300"
+								name="tabler:rss"
+							/>
 							{t(locale, "footer.activityFeed")}
 						</a>
 					</li>
@@ -127,7 +142,7 @@ const heading = "text-sm font-semibold tracking-wide text-sky-200 uppercase";
 							href="https://github.com/andrioid/andri.dk"
 						>
 							<Icon
-								class="h-4 w-4 shrink-0"
+								class="h-4 w-4 shrink-0 text-sky-300"
 								name="tabler:brand-github"
 							/>
 							{t(locale, "footer.source")}
@@ -142,10 +157,10 @@ const heading = "text-sm font-semibold tracking-wide text-sky-200 uppercase";
 		rules out. The heart is a glyph in running text, not an icon; the feed keeps
 		filled icons for "a number follows". */}
 		<div class="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-4 text-xs text-sky-200/80">
-			<p>
-				&copy; {year} Andri Óskarsson &middot;{" "}
-				{t(locale, "footer.writingLicense")} &middot;{" "}
-				{t(locale, "footer.codeLicense")} &middot;{" "}
+			<p class="flex flex-wrap items-center gap-x-3 gap-y-1">
+				<span>&copy; {year} Andri Óskarsson</span>
+				<span>{t(locale, "footer.writingLicense")}</span>
+				<span>{t(locale, "footer.codeLicense")}</span>
 				<a class={link} href="https://iheartrss.com/">
 					I <span class="text-red-500">&hearts;</span> RSS
 				</a>
