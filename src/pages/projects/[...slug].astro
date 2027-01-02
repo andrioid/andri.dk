@@ -84,25 +84,55 @@ const link =
 					id="related-writing"
 					class:list={[
 						measure,
-						"mt-10 border-t border-slate-200 pt-8",
+						"mt-8 border-t border-slate-200 pt-6 sm:mt-11 sm:pt-8",
 					]}
 				>
-					<h2 class="text-2xl font-semibold tracking-tight text-slate-900 sm:text-[1.625rem]">
+					<h2 class="text-2xl font-semibold tracking-tight text-slate-900">
 						{t(locale, "projects.related")}
 					</h2>
-					{related.map((post) => (
-						<article class="relative border-b border-slate-200 py-5 last:border-0 last:pb-0 [&_h3]:text-xl [&_h3]:font-semibold [&_h3]:tracking-tight [&_a:hover]:text-sky-700 [&_p]:mt-1 [&_p]:leading-relaxed [&_p]:text-slate-600">
-							<time
-								class="mb-1 block text-sm text-slate-600"
-								datetime={post.data.date.toISOString()}
-							>
-								{formatDate(post.data.date, locale)}
-							</time>
-							<PostSummary post={post} />
-						</article>
-					))}
+					<ol class="mt-6">
+						{related.map((post) => (
+							<li class="relative pb-7 pl-6 last:pb-0 sm:pl-7">
+								<article class="relative text-slate-900 [&_h3]:text-lg [&_h3]:font-semibold [&_h3]:tracking-tight sm:[&_h3]:text-xl [&_a:hover]:text-sky-700">
+									<time
+										class="mb-1 block text-sm text-slate-600"
+										datetime={post.data.date.toISOString()}
+									>
+										{formatDate(post.data.date, locale)}
+									</time>
+									<PostSummary post={post} />
+								</article>
+							</li>
+						))}
+					</ol>
 				</section>
 			)}
 		</article>
 	</PageContainer>
 </Layout>
+
+<style>
+	li:not(:last-child)::before {
+		content: "";
+		position: absolute;
+		left: 5px;
+		top: 0.625rem;
+		height: 100%;
+		width: 2px;
+		background: var(--color-sky-100);
+	}
+	li::after {
+		content: "";
+		position: absolute;
+		left: 0;
+		top: calc(0.625rem - 6px);
+		width: 12px;
+		height: 12px;
+		border: 2px solid var(--color-sky-700);
+		border-radius: 50%;
+		background: white;
+	}
+	li:last-child::after {
+		background: var(--color-sky-700);
+	}
+</style>
