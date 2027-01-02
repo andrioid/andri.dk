@@ -1,0 +1,372 @@
+<!doctype html>
+<!-- Static design reference. The live links and translations come from SiteFooter. -->
+<html lang="en">
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<title>andri.dk · Northern lights</title>
+	<style>
+		@font-face {
+			font-family: Inter;
+			src: url("../../public/fonts/og/inter-og.woff2");
+		}
+		* {
+			box-sizing: border-box;
+		}
+		body {
+			margin: 0;
+			background: #e8eef4;
+			color: #142c43;
+			font:
+				14px/1.5 Inter,
+				system-ui,
+				sans-serif;
+		}
+		main {
+			width: min(100% - 32px, 1152px);
+			margin: 40px auto 80px;
+		}
+		header,
+		.base,
+		.langs,
+		nav a,
+		.love {
+			display: flex;
+			align-items: center;
+			gap: 12px;
+		}
+		header,
+		.base {
+			justify-content: space-between;
+			flex-wrap: wrap;
+		}
+		h1,
+		h2,
+		h3,
+		p {
+			margin: 0;
+		}
+		h1 {
+			font-size: 24px;
+			letter-spacing: -0.04em;
+		}
+		select {
+			font: inherit;
+			padding: 8px;
+			color: inherit;
+			background: white;
+			border: 1px solid #becddd;
+			border-radius: 6px;
+			margin-left: 6px;
+		}
+		section {
+			margin: 36px auto 0;
+			max-width: var(--width, 100%);
+			container-type: inline-size;
+		}
+
+		footer {
+			background: linear-gradient(#052746, #000916);
+			color: #c9e2f5;
+			border-radius: 12px;
+			overflow: hidden;
+			box-shadow: 0 6px 16px #15365a14;
+		}
+		.inner {
+			padding: 36px 32px 18px;
+		}
+		.groups {
+			display: grid;
+			grid-template-columns: repeat(3, 1fr);
+			gap: 24px;
+		}
+		h3 {
+			font-size: 14px;
+			text-transform: uppercase;
+			letter-spacing: 0.04em;
+			color: #a6defe;
+			margin-bottom: 10px;
+		}
+		a {
+			color: inherit;
+			text-decoration: none;
+			text-underline-offset: 4px;
+		}
+		a:hover {
+			color: white;
+			text-decoration: underline;
+		}
+		:focus-visible {
+			outline: 2px solid #59b4ff;
+			outline-offset: 3px;
+		}
+		nav a,
+		.love {
+			width: fit-content;
+			gap: 8px;
+			min-height: 32px;
+		}
+		svg {
+			display: block;
+		}
+		nav svg {
+			width: 17px;
+			height: 17px;
+			color: #8dcaf4;
+		}
+		.base {
+			margin-top: 30px;
+			border-top: 1px solid #ffffff24;
+			padding-top: 16px;
+			font-size: 12px;
+			color: #aacce4;
+		}
+		.legal {
+			display: flex;
+			flex-wrap: wrap;
+			gap: 4px 14px;
+			align-items: center;
+		}
+		.love {
+			gap: 4px;
+			min-height: 24px;
+		}
+		.love span {
+			color: #ff6573;
+			font-size: 15px;
+		}
+		.langs {
+			gap: 4px;
+		}
+		button {
+			color: inherit;
+			background: none;
+			border: none;
+			cursor: pointer;
+			font:
+				600 12px Inter,
+				system-ui;
+			display: flex;
+			align-items: center;
+			gap: 7px;
+			min-height: 44px;
+			padding: 0 10px;
+			border-radius: 6px;
+		}
+		button:hover,
+		button[aria-pressed="true"] {
+			color: white;
+			background: #59b4ff26;
+			box-shadow: inset 0 0 0 1px #7dd3fc66;
+		}
+		button img {
+			width: 21px;
+			border-radius: 2px;
+		}
+		.coast {
+			background: linear-gradient(#063762, #00162d 58%, #000916);
+		}
+		.coast .inner {
+			padding-top: 20px;
+		}
+		.scene {
+			display: block;
+			width: 100%;
+			height: clamp(162px, 23cqw, 260px);
+			object-fit: cover;
+		}
+		@container (max-width:639px) {
+			.inner {
+				padding: 24px 16px 16px;
+			}
+			.groups {
+				grid-template-columns: 1fr 1fr;
+				gap: 22px 10px;
+			}
+			.groups nav:last-child {
+				grid-column: 1/-1;
+			}
+			.groups nav:last-child .links {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 0 16px;
+			}
+			nav a {
+				min-height: 40px;
+			}
+			.base {
+				margin-top: 20px;
+			}
+			.scene {
+				height: 162px;
+			}
+			.legal {
+				gap: 4px 10px;
+			}
+		}
+		@media (max-width: 600px) {
+			main {
+				margin-top: 20px;
+				width: calc(100% - 16px);
+			}
+			header {
+				padding: 0 6px;
+			}
+		}
+	</style>
+	<main>
+		<header>
+			<h1>andri.dk / Northern lights</h1>
+			<label
+				>Preview width<select>
+					<option value="100%">Full page</option>
+					<option value="768px">Article</option>
+					<option value="390px">Phone</option>
+				</select></label
+			>
+		</header>
+		<section>
+			<footer class="coast">
+				<img
+					class="scene"
+					src="../../public/img/northern-lights.svg"
+					alt=""
+				/>
+				<div class="inner"></div>
+			</footer>
+		</section>
+	</main>
+	<script>
+		const icons = {
+			GitHub: '<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2c2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2a4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6c-.6.6-.6 1.2-.5 2V21"/>',
+			Bluesky:
+				'<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6.335 5.144C4.681 3.945 2 3.017 2 5.97c0 .59.35 4.953.556 5.661C3.269 14.094 5.686 14.381 8 14c-4.045.665-4.889 3.208-2.667 5.41C6.363 20.428 7.246 21 8 21c2 0 3.134-2.769 3.5-3.5q.5-1 .5-1.5q0 .5.5 1.5c.366.731 1.5 3.5 3.5 3.5c.754 0 1.637-.571 2.667-1.59C20.889 17.207 20.045 14.664 16 14c2.314.38 4.73.094 5.444-2.369c.206-.708.556-5.072.556-5.661c0-2.953-2.68-2.025-4.335-.826C15.372 6.806 12.905 10.192 12 12c-.905-1.808-3.372-5.194-5.665-6.856"/>',
+			LinkedIn:
+				'<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M8 11v5m0-8v.01M12 16v-5m4 5v-3a2 2 0 1 0-4 0"/><path d="M3 7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/></g>',
+			Mastodon:
+				'<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"><path d="M18.648 15.254C16.832 17.017 12 16.88 12 16.88a18.3 18.3 0 0 1-3.288-.256q1.69 2.977 8.982 2.475c-1.945 2.013-13.598 5.257-13.668-7.636L4 10.309c0-3.036.023-4.115 1.352-5.633C7.023 2.766 12 3.01 12 3.01s4.977-.243 6.648 1.667C19.977 6.195 20 7.274 20 10.31s-.456 4.074-1.352 4.944"/><path d="M12 11.204V8.278C12 7.02 11.105 6 10 6S8 7.02 8 8.278V13m4-4.722C12 7.02 12.895 6 14 6s2 1.02 2 2.278V13"/></g>',
+			rss: '<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 19a1 1 0 1 0 2 0a1 1 0 1 0-2 0M4 4a16 16 0 0 1 16 16M4 11a9 9 0 0 1 9 9"/>',
+			code: '<path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="m7 8l-4 4l4 4m10-8l4 4l-4 4M14 4l-4 16"/>',
+		};
+		const copy = {
+			en: {
+				blog: "Blog",
+				projects: "Projects",
+				activity: "Activity",
+				uses: "Uses",
+				now: "Now",
+				darkMode: "Dark mode",
+				site: "Site",
+				elsewhere: "Elsewhere",
+				thisSite: "This site",
+				blogFeed: "Blog feed",
+				blogFeedEnglish: "Blog feed (English)",
+				activityFeed: "Activity feed",
+				source: "Source",
+				writingLicense: "Writing under CC BY-NC 4.0",
+				codeLicense: "Code under MIT",
+				language: "Language",
+			},
+			da: {
+				blog: "Blog",
+				projects: "Projekter",
+				activity: "Aktivitet",
+				uses: "Værktøjer",
+				now: "Nu",
+				darkMode: "Mørk tilstand",
+				site: "Sider",
+				elsewhere: "Andre steder",
+				thisSite: "Om siden",
+				blogFeed: "Blog-feed (dansk)",
+				blogFeedEnglish: "Blog-feed (engelsk)",
+				activityFeed: "Aktivitetsfeed",
+				source: "Kildekode",
+				writingLicense: "Tekst under CC BY-NC 4.0",
+				codeLicense: "Kode under MIT",
+				language: "Sprog",
+			},
+			is: {
+				blog: "Blogg",
+				projects: "Verkefni",
+				activity: "Virkni",
+				uses: "Verkfæri",
+				now: "Núna",
+				darkMode: "Dökk stilling",
+				site: "Vefurinn",
+				elsewhere: "Annars staðar",
+				thisSite: "Um vefinn",
+				blogFeed: "Bloggstraumur (íslenska)",
+				blogFeedEnglish: "Bloggstraumur (enska)",
+				activityFeed: "Virknistraumur",
+				source: "Frumkóði",
+				writingLicense: "Texti undir CC BY-NC 4.0",
+				codeLicense: "Kóði undir MIT",
+				language: "Tungumál",
+			},
+		};
+		const profiles = [
+			["GitHub", "https://github.com/andrioid"],
+			["Mastodon", "https://hachyderm.io/@andrioid"],
+			["Bluesky", "https://bsky.app/profile/andri.dk"],
+			["LinkedIn", "https://linkedin.com/in/andriosk"],
+		];
+		const languages = { en: "English", da: "Dansk", is: "Íslenska" };
+		const link = (href, label, icon = "", rel = "") =>
+			`<a href="${href.startsWith("/") ? "https://andri.dk" : ""}${href}" rel="${rel}">${icon ? '<svg aria-hidden="true" viewBox="0 0 24 24">' + icons[icon] + "</svg>" : ""}${label}</a>`;
+		function render(lang) {
+			const t = copy[lang];
+			const group = (key, links) =>
+				`<nav aria-label="${t[key]}"><h3>${t[key]}</h3><div class="links">${links.join("")}</div></nav>`;
+			const groups =
+				group(
+					"site",
+					["blog", "projects", "activity", "uses", "now"].map((key) =>
+						link("/" + key + "/", t[key]),
+					),
+				) +
+				group(
+					"elsewhere",
+					profiles.map(([name, url]) => link(url, name, name, "me")),
+				) +
+				group("thisSite", [
+					link(
+						lang === "en" ? "/rss.xml" : "/rss." + lang + ".xml",
+						t.blogFeed,
+						"rss",
+					),
+					lang === "en"
+						? ""
+						: link("/rss.xml", t.blogFeedEnglish, "rss"),
+					link("/activity.xml", t.activityFeed, "rss"),
+					link(
+						"https://github.com/andrioid/andri.dk",
+						t.source,
+						"code",
+					),
+				]);
+			const langs = `<div class="langs" role="group" aria-label="${t.language}">${Object.entries(
+				languages,
+			)
+				.map(
+					([id, name]) =>
+						`<button lang="${id}" title="${name}" aria-label="${name}" aria-pressed="${lang === id}"><img alt="" src="../../public/img/flag-${id}.svg">${id.toUpperCase()}</button>`,
+				)
+				.join("")}</div>`;
+
+			document.querySelectorAll("footer").forEach((footer) => {
+				footer.lang = lang;
+				footer.querySelector(".inner").innerHTML =
+					`<div class="groups">${groups}</div><div class="base"><div class="legal"><span>© ${new Date().getFullYear()} Andri Óskarsson</span><span>${t.writingLicense}</span><span>${t.codeLicense}</span><a class="love" href="https://iheartrss.com/">I <span>♥</span> RSS</a></div>${langs}</div>`;
+			});
+		}
+		render("en");
+		document.querySelector("select").onchange = (e) =>
+			document.body.style.setProperty("--width", e.target.value);
+		document.onclick = (e) => {
+			const button = e.target.closest("button");
+			if (!button) return;
+			const footer = button.closest("footer");
+			render(button.lang);
+			footer.querySelector("[aria-pressed=true]").focus();
+		};
+	</script>
+</html>

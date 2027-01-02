@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1152 260">
+  <defs>
+    <!-- Shortened entry and exit strokes from the blog OG card's wavePath. -->
+    <path
+      id="signature"
+      fill="none"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      d="M-25 16 C164 244 230 -71 399 91 C439 124 454 125 479.61 126.05 Q495.36 126.68 510.48 109.04
+            C 540.72 75.02 567.18 81.32 562.14 98.33
+            C 555.21 77.54 521.82 88.88 509.22 121.64
+            C 494.1 160.7 537.57 159.44 568.44 87.62
+            C 540.09 172.04 564.66 157.55 606.87 104
+            C 623.88 82.58 611.91 82.58 596.16 112.82
+            C 569.7 165.11 635.22 153.77 644.67 105.89
+            C 651.6 70.61 602.46 86.99 629.55 107.78
+            Q639 115.34 672.39 115.97
+            C789 118 886 -51 1180 122 M623.88 75.02L640.89 60.53"
+    />
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#01091e" />
+      <stop offset="1" stop-color="#13518b" />
+    </linearGradient>
+    <linearGradient id="polar">
+      <stop stop-color="#3763f4" />
+      <stop offset=".32" stop-color="#32dfa9" />
+      <stop offset=".55" stop-color="#72ffff" />
+      <stop offset=".8" stop-color="#8586ff" />
+      <stop offset="1" stop-color="#185dba" />
+    </linearGradient>
+    <!-- Fade the brighter stroke and its glow together along the continuous ribbon. -->
+    <linearGradient
+      id="intensity"
+      gradientUnits="userSpaceOnUse"
+      x1="286"
+      x2="866"
+    >
+      <stop stop-color="white" stop-opacity="0" />
+      <stop offset=".12" stop-color="white" stop-opacity=".11" />
+      <stop offset=".26" stop-color="white" stop-opacity=".58" />
+      <stop offset=".4" stop-color="white" />
+      <stop offset=".6" stop-color="white" />
+      <stop offset=".74" stop-color="white" stop-opacity=".58" />
+      <stop offset=".88" stop-color="white" stop-opacity=".11" />
+      <stop offset="1" stop-color="white" stop-opacity="0" />
+    </linearGradient>
+    <mask id="neon" maskUnits="userSpaceOnUse" x="0" y="0" width="1152" height="260">
+      <rect width="1152" height="260" fill="url(#intensity)" />
+    </mask>
+    <filter id="bloom" y="-80%" height="260%">
+      <feGaussianBlur stdDeviation="5.7" />
+    </filter>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#115484" />
+      <stop offset="1" stop-color="#011a33" />
+    </linearGradient>
+    <filter id="haze" x="-80%" y="-100%" width="260%" height="300%">
+      <feGaussianBlur stdDeviation="9" />
+    </filter>
+    <filter id="curtain" x="-20%" y="-100%" width="140%" height="300%">
+      <feGaussianBlur stdDeviation="19 29" />
+    </filter>
+    <pattern id="stars" width="247" height="89" patternUnits="userSpaceOnUse">
+      <path
+        stroke="#bceaff"
+        stroke-linecap="round"
+        d="M25 14h.4m52 48h1m83-24h.5m48-16h.1m21 44h.2M103 22h.1M6 57h.1"
+      />
+      <circle cx="130" cy="51" r="1.3" fill="#89cbff" />
+    </pattern>
+    <path
+      id="stream"
+      fill="none"
+      d="M-25 16C164 244 230 -71 399 91C439 124 454 125 480 126M672 116C789 118 886 -51 1180 122"
+    />
+  </defs>
+  <path fill="url(#sky)" d="M0 0H1152V260H0Z" />
+  <path fill="url(#stars)" d="M0 0H1152V231H0Z" />
+  <g stroke="url(#polar)">
+    <use
+      href="#stream"
+      stroke-width="76"
+      transform="translate(0 -29)"
+      filter="url(#curtain)"
+      opacity=".64"
+    />
+    <use href="#stream" stroke-width="21" filter="url(#haze)" opacity=".9" />
+    <use href="#signature" stroke-width="2.5" />
+    <use
+      href="#stream"
+      stroke-width="1.5"
+      transform="translate(0 14) scale(1 .9)"
+      opacity=".42"
+    />
+  </g>
+  <g mask="url(#neon)">
+    <use
+      href="#signature"
+      stroke="#52fff7"
+      stroke-width="12"
+      filter="url(#bloom)"
+    />
+    <use href="#signature" stroke="#d4ffff" stroke-width="3.8" />
+  </g>
+  <path
+    fill="#123d64"
+    d="M0 126L141 164 245 159 281 174 353 151 468 194 525 188 610 205 733 160 799 166 938 116 1152 165V232H0Z"
+  />
+  <path fill="url(#sea)" d="M0 205H1152V260H0Z" />
+  <path
+    stroke="#6bfae7"
+    opacity=".58"
+    d="M486 209h98m10 0h46m-118 5h90m-43 4h81m-138 3h54m-11 5h50m-27 4h42m-70 3h22"
+  />
+  <path
+    fill="#011a33"
+    d="M0 139L120 168 231 167 327 196 395 193 501 218 388 224 530 240 668 234 760 217 681 212 779 178 852 182 996 132 1152 141V260H0Z"
+  />
+</svg>
