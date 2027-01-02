@@ -1,16 +1,37 @@
 ---
+import { Image } from "astro:assets";
 import Layout from "~/layouts/Layout.astro";
-import PageContainer from "~/layouts/page-container.astro";
-import ReadingSheet from "~/layouts/reading-sheet.astro";
+import ReadingLayout from "~/layouts/reading-layout.astro";
 import { resumeRaw } from "~/lib/cv";
+import { t } from "~/lib/i18n";
+import portrait from "../../../public/img/coffee-art.jpg";
 
 const { name, label } = resumeRaw.basics;
+const { locale } = Astro.locals;
+const pages = ["now", "uses", "projects", "blog"] as const;
 ---
 
 <Layout title="About" description={label}>
-	<PageContainer>
-		<ReadingSheet title={name} description={label}>
-			{/* Biography to be written by Andri; reuse only existing facts for now. */}
-		</ReadingSheet>
-	</PageContainer>
+	<ReadingLayout title={name} description={label} divider>
+		<Image
+			slot="before"
+			src={portrait}
+			width={184}
+			alt=""
+			class="mb-6 size-24 rounded-full"
+		/>
+		<ul class="mx-auto flex w-[min(40rem,100%-2.5rem)] flex-wrap gap-x-6 gap-y-3 text-sm font-semibold text-sky-700">
+			{pages.map((page) => (
+				<li>
+					<a
+						href={`/${page}/`}
+						class="hover:underline underline-offset-4"
+					>
+						{t(locale, `nav.${page}`)}{" "}
+						<span aria-hidden="true">→</span>
+					</a>
+				</li>
+			))}
+		</ul>
+	</ReadingLayout>
 </Layout>

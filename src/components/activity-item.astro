@@ -68,21 +68,21 @@ const TONE: Record<Tone, ToneStyles> = {
 		node: "bg-white text-primary-500 ring-1 ring-primary-200 group-hover:ring-primary-400 group-focus-within:ring-primary-400",
 		line: "bg-primary-200",
 		lineEnd: "bg-linear-to-b from-primary-200 to-transparent",
-		title: "line-clamp-3 text-base text-primary-800 hover:text-primary-500 focus-visible:outline-primary-500",
-		meta: "text-primary-600",
+		title: "text-lg font-semibold tracking-tight text-slate-900 focus-visible:outline-sky-700 sm:text-xl",
+		meta: "text-sm text-slate-600",
 		sep: "text-primary-600/50",
-		summary: "text-primary-900/75",
+		summary: "text-slate-600",
 		media: "bg-primary-900/5 ring-1 ring-primary-900/10",
-		gap: "pb-7",
+		gap: "",
 	},
 	dark: {
 		node: "bg-primary-900 text-sky-300 ring-1 ring-white/15 group-hover:ring-sky-300/60 group-focus-within:ring-sky-300/60",
 		line: "bg-white/15",
 		lineEnd: "bg-linear-to-b from-white/15 to-transparent",
-		title: "line-clamp-2 text-sm text-white hover:text-sky-300 focus-visible:outline-sky-300",
-		meta: "text-sky-200/85",
+		title: "line-clamp-2 text-sm font-medium text-white hover:text-sky-300 focus-visible:outline-sky-300",
+		meta: "text-[0.6875rem] text-sky-200/85",
 		sep: "text-sky-200/40",
-		summary: "text-sky-100/70",
+		summary: "text-sm text-sky-100/70",
 		media: "bg-white/5 ring-1 ring-white/10",
 		gap: "pb-5",
 	},
@@ -127,7 +127,7 @@ const source = item.kind === "blog" ? undefined : item.source;
 			target={external ? "_blank" : undefined}
 			rel={external ? "noopener noreferrer" : undefined}
 			class:list={[
-				"font-medium leading-snug underline-offset-4 transition-colors hover:underline",
+				"leading-snug underline-offset-4 transition-colors hover:underline",
 				"focus-visible:outline-2 focus-visible:outline-offset-2 motion-reduce:transition-none",
 				s.title,
 			]}
@@ -137,7 +137,7 @@ const source = item.kind === "blog" ? undefined : item.source;
 
 		<div
 			class:list={[
-				"mt-1 flex flex-wrap items-center gap-x-1.5 text-[0.6875rem] tabular-nums slashed-zero",
+				"mt-1 flex flex-wrap items-center gap-x-1.5 tabular-nums slashed-zero",
 				s.meta,
 			]}
 		>
@@ -174,7 +174,7 @@ const source = item.kind === "blog" ? undefined : item.source;
 		{item.summary && item.summary !== item.title && (
 			<p
 				class:list={[
-					"mt-1.5 max-w-prose text-sm leading-relaxed line-clamp-2",
+					"mt-1.5 max-w-prose leading-relaxed line-clamp-2",
 					s.summary,
 				]}
 			>

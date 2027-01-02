@@ -1,33 +1,27 @@
 ---
+import { Icon } from "astro-icon/components";
 import ActivityRail from "~/components/activity-rail.astro";
 import ActivitySkeleton from "~/components/activity-skeleton.astro";
-import Card from "~/components/card.astro";
-import Container from "~/components/container.astro";
-import PageHeader from "~/components/page-header.astro";
-import Pill from "~/components/pill.astro";
-import Layout from "~/layouts/Layout.astro";
-import PageContainer from "~/layouts/page-container.astro";
+import IndexLayout from "~/layouts/index-layout.astro";
 ---
 
-<Layout
+<IndexLayout
 	title="Activity"
 	description="Recent posts, stars, repos, gists and bookmarks."
 >
-	<PageContainer>
-		<Container class="pb-16">
-			<PageHeader
-				title="Activity"
-				description="Recent posts, stars, repos, gists and bookmarks."
-			>
-				<Pill icon="rss" tone="dark" url="/activity.xml">
-					feed
-				</Pill>
-			</PageHeader>
-			<Card class="max-w-2xl p-5 sm:p-7">
-				<ActivityRail server:defer limit={60} tone="dark">
-					<ActivitySkeleton slot="fallback" rows={8} />
-				</ActivityRail>
-			</Card>
-		</Container>
-	</PageContainer>
-</Layout>
+	<a
+		slot="action"
+		href="/activity.xml"
+		class="inline-flex items-center gap-2 text-sm font-semibold text-sky-700"
+	>
+		<Icon name="tabler:rss" class="size-4" /> RSS
+	</a>
+	<ActivityRail server:defer limit={60} tone="light">
+		<div
+			slot="fallback"
+			class="mx-auto max-w-[55.5rem] px-5 [&_span]:bg-slate-100"
+		>
+			<ActivitySkeleton rows={8} />
+		</div>
+	</ActivityRail>
+</IndexLayout>

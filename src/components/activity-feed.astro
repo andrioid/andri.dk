@@ -10,18 +10,8 @@ interface Props {
 	tone?: Tone;
 }
 
-const LABEL: Record<Tone, string> = {
-	light: "text-primary-700",
-	dark: "text-sky-200",
-};
-
-const RULE: Record<Tone, string> = {
-	light: "bg-primary-200",
-	dark: "bg-white/12",
-};
-
 const EMPTY: Record<Tone, string> = {
-	light: "text-primary-700",
+	light: "mx-auto max-w-[55.5rem] px-5 text-slate-600",
 	dark: "text-sky-200/80",
 };
 
@@ -34,14 +24,17 @@ const groups = groupActivity(items);
 )}
 
 {groups.map((group) => (
-	<section class="pt-6 first:pt-0">
-		{/* Indented to the entry text column so labels and titles share one edge. */}
-		<header class="flex items-center gap-3 pb-4 pl-10">
-			<h3 class:list={["text-xs font-semibold", LABEL[tone]]}>
-				{group.label}
-			</h3>
-			<span aria-hidden="true" class:list={["h-px flex-1", RULE[tone]]} />
-		</header>
+	<section class={tone === "dark" ? "pt-6 first:pt-0" : undefined}>
+		{tone === "light" ? (
+			<h2>{group.label}</h2>
+		) : (
+			<header class="flex items-center gap-3 pb-4 pl-10">
+				<h3 class="text-xs font-semibold text-sky-200">
+					{group.label}
+				</h3>
+				<span aria-hidden="true" class="h-px flex-1 bg-white/12" />
+			</header>
+		)}
 		{group.items.map((item, index) => (
 			<ActivityItem
 				item={item}

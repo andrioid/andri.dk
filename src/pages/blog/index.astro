@@ -1,5 +1,6 @@
 ---
 import { Icon } from "astro-icon/components";
+import IndexFilters from "~/components/index-filters.astro";
 import PostSummary from "~/components/post-summary.astro";
 import IndexLayout from "~/layouts/index-layout.astro";
 import { getPosts } from "~/lib/cms";
@@ -19,10 +20,13 @@ const feed = locale === "en" ? "/rss.xml" : `/rss.${locale}.xml`;
 <IndexLayout
 	title={t(locale, "blog.title")}
 	description={t(locale, "blog.intro")}
-	search={t(locale, "blog.search")}
-	groupLabel={t(locale, "blog.years")}
-	tagLabel={t(locale, "blog.topics")}
 >
+	<IndexFilters
+		slot="filters"
+		search={t(locale, "blog.search")}
+		groupLabel={t(locale, "blog.years")}
+		tagLabel={t(locale, "blog.topics")}
+	/>
 	<a
 		slot="action"
 		href={feed}

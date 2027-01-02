@@ -6,7 +6,7 @@ import BlogContent from "~/components/blog-content.astro";
 import PostLanguageFlag from "~/components/post-language-flag.astro";
 import { site } from "~/constants";
 import Layout from "~/layouts/Layout.astro";
-import PageContainer from "~/layouts/page-container.astro";
+import ReadingLayout from "~/layouts/reading-layout.astro";
 import { getPost, getPosts } from "~/lib/cms";
 import { linkedProjects } from "~/lib/cms/projects";
 import { formatDate, t } from "~/lib/i18n";
@@ -80,111 +80,103 @@ const structuredData = {
 			set:html={JSON.stringify(structuredData).replaceAll("<", "\\u003c")}
 		/>
 	</Fragment>
-	<PageContainer whiteMain>
-		<article
-			lang={language}
-			class="py-8 font-normal text-gray-800 sm:py-12"
+	<ReadingLayout title={title} description={description} lang={language}>
+		<div
+			slot="before"
+			class="mb-6 flex flex-wrap items-center justify-between gap-2"
+			lang={locale}
 		>
-			<header class="mx-auto mb-8 w-[min(40rem,100%-2.5rem)]">
-				<div
-					class="mb-6 flex flex-wrap items-center justify-between gap-2"
-					lang={locale}
+			<a
+				href="/blog/"
+				class="inline-flex items-center gap-2 text-sm font-semibold text-sky-700 hover:underline"
+			>
+				<span aria-hidden="true">←</span>
+				{t(locale, "home.allPosts")}
+			</a>
+			<PostLanguageFlag language={language} large />
+		</div>
+		<Fragment slot="meta">
+			<div
+				class="mt-5 flex flex-wrap items-center gap-2 text-xs text-slate-600 sm:text-sm"
+				lang={locale}
+			>
+				<a
+					href="/about/"
+					rel="author"
+					class="font-semibold text-slate-800 hover:underline"
 				>
-					<a
-						href="/blog/"
-						class="inline-flex items-center gap-2 text-sm font-semibold text-sky-700 hover:underline"
-					>
-						<span aria-hidden="true">←</span>
-						{t(locale, "home.allPosts")}
-					</a>
-					<PostLanguageFlag language={language} large />
-				</div>
-				<h1 class="text-[2.0625rem] leading-[1.1] font-bold tracking-[-0.04em] text-balance wrap-anywhere text-slate-900 sm:text-[2.75rem]">
-					{title}
-				</h1>
-				<p class="mt-4 text-lg leading-normal text-slate-600 sm:text-[1.3125rem]">
-					{description}
-				</p>
-				<div
-					class="mt-5 flex flex-wrap items-center gap-2 text-xs text-slate-600 sm:text-sm"
-					lang={locale}
-				>
-					<a
-						href="/about/"
-						rel="author"
-						class="font-semibold text-slate-800 hover:underline"
-					>
-						{site.author}
-					</a>
-					<span aria-hidden="true">·</span>
-					<time datetime={date.toISOString()}>
-						{formatDate(date, locale)}
-					</time>
-					{minutes > 0 && (
-						<span class="hidden sm:inline">
-							· {minutes} {t(locale, "post.minutes")}
-						</span>
-					)}
-					{tags?.map((tag) => (
-						<span class="rounded bg-sky-50 px-2 py-1 text-xs font-medium text-sky-800">
-							{tag}
-						</span>
-					))}
-				</div>
-				{projects.length > 0 && (
-					<nav
-						lang={locale}
-						aria-labelledby="post-projects"
-						class="mt-2.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-[13px] leading-6 text-slate-600 sm:gap-x-3.5 sm:text-sm sm:leading-6"
-					>
-						<span id="post-projects">
-							{t(
-								locale,
-								projects.length === 1
-									? "post.project"
-									: "nav.projects",
-							)}
-						</span>
-						{/* Clip the leading separator on each wrapped line. */}
-						<ul class="flex max-w-full flex-wrap gap-x-4 gap-y-1 overflow-clip sm:gap-x-7">
-							{projects.map(({ project, path }) => (
-								<li class="relative">
-									<span
-										aria-hidden="true"
-										class="absolute -left-2 -translate-x-1/2 text-slate-400 sm:-left-3.5"
-									>
-										·
-									</span>
-									<a
-										href={path}
-										class="inline-block font-semibold text-sky-700 underline-offset-4 hover:underline focus-visible:underline focus-visible:-outline-offset-1"
-									>
-										{project.data.title}
-									</a>
-								</li>
-							))}
-						</ul>
-					</nav>
+					{site.author}
+				</a>
+				<span aria-hidden="true">·</span>
+				<time datetime={date.toISOString()}>
+					{formatDate(date, locale)}
+				</time>
+				{minutes > 0 && (
+					<span class="hidden sm:inline">
+						· {minutes} {t(locale, "post.minutes")}
+					</span>
 				)}
-			</header>
+				{tags?.map((tag) => (
+					<span class="rounded bg-sky-50 px-2 py-1 text-xs font-medium text-sky-800">
+						{tag}
+					</span>
+				))}
+			</div>
+			{projects.length > 0 && (
+				<nav
+					lang={locale}
+					aria-labelledby="post-projects"
+					class="mt-2.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-[13px] leading-6 text-slate-600 sm:gap-x-3.5 sm:text-sm sm:leading-6"
+				>
+					<span id="post-projects">
+						{t(
+							locale,
+							projects.length === 1
+								? "post.project"
+								: "nav.projects",
+						)}
+					</span>
+					{/* Clip the leading separator on each wrapped line. */}
+					<ul class="flex max-w-full flex-wrap gap-x-4 gap-y-1 overflow-clip sm:gap-x-7">
+						{projects.map(({ project, path }) => (
+							<li class="relative">
+								<span
+									aria-hidden="true"
+									class="absolute -left-2 -translate-x-1/2 text-slate-400 sm:-left-3.5"
+								>
+									·
+								</span>
+								<a
+									href={path}
+									class="inline-block font-semibold text-sky-700 underline-offset-4 hover:underline focus-visible:underline focus-visible:-outline-offset-1"
+								>
+									{project.data.title}
+								</a>
+							</li>
+						))}
+					</ul>
+				</nav>
+			)}
+		</Fragment>
+		<div class="mt-8">
 			<BlogContent>
 				<Content />
 			</BlogContent>
-			<footer class="mx-auto mt-10 w-[min(40rem,100%-2.5rem)] border-t border-slate-200 pt-6">
-				<p class="text-[0.9375rem] leading-relaxed text-slate-600 italic">
-					{minutes > 0 && language === "en"
-						? "Thank you for reading my blog-post. I write my own articles (typos and all), like a damn monkey without any artificial intelligence help. If you enjoyed it, or even if you hated it. I'd appreciate the feedback."
-						: t(language, "post.thanks")}
-				</p>
-				{someLinks.atUri && (
-					<div class="mt-6">
-						<BlueSkyInteractions
-							client:only="react"
-							atUri={someLinks.atUri}
-						/>
-					</div>
-				)}
-			</footer>
-		</article>
-	</PageContainer>
+		</div>
+		<footer class="mx-auto mt-10 w-[min(40rem,100%-2.5rem)] border-t border-slate-200 pt-6">
+			<p class="text-[0.9375rem] leading-relaxed text-slate-600 italic">
+				{minutes > 0 && language === "en"
+					? "Thank you for reading my blog-post. I write my own articles (typos and all), like a damn monkey without any artificial intelligence help. If you enjoyed it, or even if you hated it. I'd appreciate the feedback."
+					: t(language, "post.thanks")}
+			</p>
+			{someLinks.atUri && (
+				<div class="mt-6">
+					<BlueSkyInteractions
+						client:only="react"
+						atUri={someLinks.atUri}
+					/>
+				</div>
+			)}
+		</footer>
+	</ReadingLayout>
 </Layout>
