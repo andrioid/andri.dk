@@ -7,17 +7,14 @@ import andratar from "../../public/img/coffee-art.jpg";
 
 type Props = {
 	isHome?: boolean;
-	whiteMain?: boolean;
 };
 
-const { isHome = false, whiteMain = false } = Astro.props;
+const { isHome = false } = Astro.props;
 
 // A rail is a full-height fixed panel beside the page, not a column inside it.
 const hasRail = Astro.slots.has("rail");
 ---
 
-{/* The night ground is fixed, not painted on the scroll container: it stays
-	behind reading sheets and index grids alike, so the world never leaves. */}
 <div
 	aria-hidden="true"
 	class="fixed inset-0 -z-10 bg-linear-to-b from-primary-500 to-black"
@@ -29,7 +26,7 @@ const hasRail = Astro.slots.has("rail");
 		hasRail && "lg:pr-[23rem] xl:pr-[26rem]",
 	]}
 >
-	<Container as="header" class={whiteMain ? "py-4 sm:py-5" : "py-4"}>
+	<Container as="header" class={isHome ? "py-4" : "py-4 sm:py-5"}>
 		<nav
 			class:list={[
 				"flex items-center gap-4",
@@ -61,11 +58,11 @@ const hasRail = Astro.slots.has("rail");
 		</nav>
 	</Container>
 
-	<main class:list={["grow", whiteMain && "bg-white"]}>
+	<main class:list={["grow", !isHome && "bg-white"]}>
 		<slot />
 	</main>
 
-	<SiteFooter whiteMain={whiteMain} />
+	<SiteFooter whiteMain={!isHome} />
 </div>
 
 {hasRail && (

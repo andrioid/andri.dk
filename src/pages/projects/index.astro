@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import { Icon } from "astro-icon/components";
+import IndexFilters from "~/components/index-filters.astro";
 import ProjectRow from "~/components/project-row.astro";
 import { identities } from "~/constants";
 import IndexLayout from "~/layouts/index-layout.astro";
@@ -16,10 +17,13 @@ const link =
 <IndexLayout
 	title={t(locale, "nav.projects")}
 	description={t(locale, "projects.intro")}
-	search={t(locale, "projects.search")}
-	groupLabel={t(locale, "projects.categories")}
-	tagLabel={t(locale, "projects.tags")}
 >
+	<IndexFilters
+		slot="filters"
+		search={t(locale, "projects.search")}
+		groupLabel={t(locale, "projects.categories")}
+		tagLabel={t(locale, "projects.tags")}
+	/>
 	<a
 		slot="action"
 		href={`https://github.com/${identities.github}`}

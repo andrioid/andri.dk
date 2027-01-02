@@ -1,0 +1,117 @@
+---
+import { Icon } from "astro-icon/components";
+import { t } from "~/lib/i18n";
+interface Props {
+	search: string;
+	groupLabel: string;
+	tagLabel: string;
+}
+const { search, groupLabel, tagLabel } = Astro.props;
+const { locale } = Astro.locals;
+const control =
+	"min-h-12 min-w-0 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-800 focus-visible:outline-2 focus-visible:outline-sky-700";
+---
+
+<form
+	role="search"
+	hidden
+	class="mt-6 grid grid-cols-2 gap-2 sm:mt-8 sm:grid-cols-[minmax(0,1fr)_10rem_10rem] sm:gap-3"
+>
+	<label class="relative col-span-2 sm:col-span-1">
+		<Icon
+			name="tabler:search"
+			class="absolute top-4 left-4 size-4 text-slate-500"
+		/>
+		<input
+			type="search"
+			aria-label={search}
+			placeholder={search}
+			class:list={[control, "w-full pl-10 placeholder:text-slate-500"]}
+		/>
+	</label>
+	<select aria-label={groupLabel} name="group" class={control}>
+		<option value="">{groupLabel}</option>
+	</select>
+	<select aria-label={tagLabel} name="tag" class={control}>
+		<option value="">{tagLabel}</option>
+	</select>
+	<span
+		role="status"
+		class="sr-only"
+		data-results={t(locale, "index.results")}
+	></span>
+	<div data-empty hidden class="col-span-full py-8 text-center">
+		<p>{t(locale, "index.empty")}</p>
+		<button type="reset" class="mt-2 cursor-pointer text-sky-700 underline">
+			{t(locale, "index.reset")}
+		</button>
+	</div>
+</form>
+<script>
+	const listing = document.querySelector<HTMLElement>(".listing")!;
+	const form = listing.querySelector("form")!;
+	const search = form.querySelector("input")!;
+	const [group, tag] = form.querySelectorAll("select");
+	const status = form.querySelector<HTMLElement>("[role=status]")!;
+	const empty = form.querySelector<HTMLElement>("[data-empty]")!;
+
+	// Derive the available filters from the rendered entries, excluding hidden projects and unpublished posts.
+	const tags = new Set<string>();
+	const groups = Array.from(
+		listing.querySelectorAll("section"),
+		(section) => {
+			const name = section.querySelector("h2")!.textContent.trim();
+			group.add(new Option(name, name));
+			const rows = Array.from(
+				section.querySelectorAll("article"),
+				(article) => {
+					const topics: string[] = JSON.parse(
+						article.dataset.tags ?? "[]",
+					);
+					for (const topic of topics) tags.add(topic);
+					const content = Array.from(
+						article.querySelectorAll("h3, p, time"),
+						(node) => node.textContent.trim(),
+					);
+					const text = [name, ...content, ...topics]
+						.join(" ")
+						.toLowerCase();
+					return { article, topics, text };
+				},
+			);
+			return { section, name, rows };
+		},
+	);
+	for (const topic of [...tags].sort((a, b) => a.localeCompare(b)))
+		tag.add(new Option(topic, topic));
+
+	function filter() {
+		const query = search.value.trim().toLowerCase();
+		let count = 0;
+		for (const { section, name, rows } of groups) {
+			const selected = !group.value || group.value === name;
+			let visible = 0;
+			for (const { article, topics, text } of rows) {
+				article.hidden = !(
+					selected &&
+					(!tag.value || topics.includes(tag.value)) &&
+					text.includes(query)
+				);
+				if (!article.hidden) visible++;
+			}
+			section.hidden = !visible;
+			count += visible;
+		}
+		empty.hidden = count > 0;
+		status.textContent = `${status.dataset.results}: ${count}`;
+	}
+	form.addEventListener("input", filter);
+	form.addEventListener("submit", (event) => event.preventDefault());
+	form.addEventListener("reset", () => {
+		requestAnimationFrame(filter);
+		search.focus();
+	});
+	window.addEventListener("pageshow", filter);
+	form.hidden = false;
+	filter();
+</script>
