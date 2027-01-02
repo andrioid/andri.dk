@@ -10,7 +10,7 @@ const { locale } = Astro.locals;
 const projects = await getCollection("project", ({ data }) => !data.hidden);
 const categories = ["apps", "tools", "libraries"] as const;
 const link =
-	"inline-flex items-center gap-1.5 text-sm font-semibold text-sky-700";
+	"inline-flex items-center gap-1.5 text-sm font-semibold text-sky-700 hover:underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4";
 ---
 
 <IndexLayout
@@ -27,6 +27,7 @@ const link =
 	>
 		<Icon name="tabler:brand-github" class="size-5" />
 		GitHub
+		<Icon name="tabler:arrow-up-right" class="size-4" aria-hidden="true" />
 	</a>
 	{categories.map((category) => {
 		const entries = projects.filter((p) => p.data.category === category);

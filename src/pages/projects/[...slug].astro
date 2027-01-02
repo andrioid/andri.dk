@@ -3,6 +3,7 @@ import { render } from "astro:content";
 import { Icon } from "astro-icon/components";
 import BlogContent from "~/components/blog-content.astro";
 import PostSummary from "~/components/post-summary.astro";
+import ProjectLinks from "~/components/project-links.astro";
 import Layout from "~/layouts/Layout.astro";
 import PageContainer from "~/layouts/page-container.astro";
 import { getPosts } from "~/lib/cms";
@@ -15,7 +16,7 @@ const project = (await getProjectPages()).find(
 if (!project) return new Response(null, { status: 404 });
 
 const { locale } = Astro.locals;
-const { title, icon, description, url, github } = project.data;
+const { title, icon, description } = project.data;
 const related = (await getPosts()).filter((post) =>
 	post.data.projects.includes(project.id),
 );
@@ -50,25 +51,15 @@ const link =
 				>
 					{description}
 				</p>
-				<div class="mt-5 flex flex-wrap gap-x-6 gap-y-3 empty:hidden">
-					{url && (
-						<a href={url} class={link}>
-							{new URL(url).hostname}
-							<Icon name="tabler:arrow-up-right" class="size-4" />
-						</a>
-					)}
-					{github && (
-						<a href={`https://github.com/${github}`} class={link}>
-							<Icon name="tabler:brand-github" class="size-4" />
-							GitHub
-						</a>
-					)}
-					{Content && related.length > 0 && (
-						<a href="#related-writing" class={link}>
-							{t(locale, "projects.related")}{" "}
-							<span aria-hidden="true">↓</span>
-						</a>
-					)}
+				<div class="mt-4 empty:hidden">
+					<ProjectLinks project={project}>
+						{Content && related.length > 0 && (
+							<a href="#related-writing" class={link}>
+								{t(locale, "projects.related")}{" "}
+								<span aria-hidden="true">↓</span>
+							</a>
+						)}
+					</ProjectLinks>
 				</div>
 			</header>
 			{Content && (

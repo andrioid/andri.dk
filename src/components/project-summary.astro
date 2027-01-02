@@ -1,11 +1,67 @@
 ---
 import { render, type CollectionEntry } from "astro:content";
+import ProjectLinks from "~/components/project-links.astro";
+import { projectPath } from "~/lib/cms/projects";
+
 interface Props {
 	project: CollectionEntry<"project">;
+	dark?: boolean;
 }
-const { project } = Astro.props;
-const { description } = project.data;
+const { project, dark = false } = Astro.props;
+const { title, description, tags } = project.data;
+const path = projectPath(project);
 const Content = description ? null : (await render(project)).Content;
 ---
 
-{Content ? <Content /> : <p>{description}</p>}
+<div class="space-y-2" lang="en">
+	<h3
+		class:list={[
+			"flex min-h-8 items-center",
+			dark && "text-lg leading-snug font-medium text-white",
+		]}
+	>
+		{path ? (
+			<a
+				href={path}
+				class="inline-flex items-center gap-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4"
+			>
+				{title}{" "}
+				<span
+					aria-hidden="true"
+					class={dark ? "text-sky-300" : "text-sky-700"}
+				>
+					→
+				</span>
+			</a>
+		) : (
+			title
+		)}
+	</h3>
+	<div
+		class:list={[
+			"[&_a]:underline [&_a]:underline-offset-4",
+			dark
+				? "space-y-2 text-sm leading-relaxed text-sky-100/80 [&_a]:text-sky-300"
+				: "[&_a]:text-sky-700",
+		]}
+	>
+		{Content ? <Content /> : <p>{description}</p>}
+	</div>
+	<ProjectLinks project={project} dark={dark} />
+	{tags && tags.length > 0 && (
+		<div class="flex flex-wrap gap-1.5">
+			{tags.toSorted().map((tag) => (
+				<span
+					class:list={[
+						"rounded px-2 py-1 text-xs font-medium",
+						dark
+							? "bg-white/10 text-sky-100"
+							: "bg-slate-100 text-slate-600",
+					]}
+				>
+					{tag}
+				</span>
+			))}
+		</div>
+	)}
+</div>
