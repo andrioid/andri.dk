@@ -1,5 +1,6 @@
 ---
 // Find all blog posts to generate
+import { Icon } from "astro-icon/components";
 import { render } from "astro:content";
 import { BlueSkyInteractions } from "~/components/bluesky-interactions";
 import BlogContent from "~/components/blog-content.astro";
@@ -8,6 +9,7 @@ import { site } from "~/constants";
 import Layout from "~/layouts/Layout.astro";
 import PageContainer from "~/layouts/page-container.astro";
 import { getPost, getPosts } from "~/lib/cms";
+import { linkedProjects } from "~/lib/cms/projects";
 import { formatDate, t } from "~/lib/i18n";
 import { socialLinks } from "./_cmp/social-links-n8n";
 
@@ -37,7 +39,10 @@ const words = post.body?.match(/\S+/g)?.length ?? 0;
 const minutes =
 	words < WORDS_PER_MINUTE ? 0 : Math.ceil(words / WORDS_PER_MINUTE);
 
-const someLinks = await socialLinks(slug);
+const [someLinks, projects] = await Promise.all([
+	socialLinks(slug),
+	linkedProjects(post.data.projects),
+]);
 const canonicalUrl = new URL(`/blog/${slug}/`, Astro.site).href;
 const authorUrl = new URL("/about/", Astro.site).href;
 const imageUrl = new URL(`/blog/${slug}.og`, Astro.site).href;
@@ -121,6 +126,19 @@ const structuredData = {
 							· {minutes} {t(locale, "post.minutes")}
 						</span>
 					)}
+					{projects.map(({ project, path }) => (
+						<a
+							href={path}
+							class="inline-flex items-center gap-1 font-semibold text-sky-700 hover:underline"
+						>
+							<Icon
+								name={`tabler:${project.data.icon}`}
+								class="size-4"
+							/>
+							{project.data.title}
+							<span aria-hidden="true">→</span>
+						</a>
+					))}
 					{tags?.map((tag) => (
 						<span class="rounded bg-sky-50 px-2 py-1 text-xs font-medium text-sky-800">
 							{tag}

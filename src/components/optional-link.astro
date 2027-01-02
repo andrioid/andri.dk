@@ -11,7 +11,11 @@ const classes = twMerge("inline-flex group", className);
 ---
 
 {href ? (
-	<a href={href} class={classes} target="_blank">
+	<a
+		href={href}
+		class={classes}
+		target={href.startsWith("/") ? undefined : "_blank"}
+	>
 		<slot />
 	</a>
 ) : (

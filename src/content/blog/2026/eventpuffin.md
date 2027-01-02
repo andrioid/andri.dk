@@ -2,6 +2,7 @@
 title: "Announcing EventPuffin"
 description: "EventPuffin is an event-planning platform I built for coordinating with friends and family. No ads, spam or lock-in."
 date: "2026-09-11"
+projects: [eventpuffin]
 tags: [project]
 ---
 [EventPuffin](https://eventpuffin.com) is an event-planning platform that makes it easy to coordinate with multiple people and invite guests.

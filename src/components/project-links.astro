@@ -1,0 +1,61 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { Icon } from "astro-icon/components";
+import { getStars } from "~/lib/github-cache";
+
+interface Props {
+	project: CollectionEntry<"project">;
+	dark?: boolean;
+}
+const { project, dark = false } = Astro.props;
+const { url, github } = project.data;
+const stars = github ? await getStars(github) : null;
+const link =
+	"inline-flex min-h-7 items-center gap-1.5 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4";
+---
+
+{(url || github || Astro.slots.has("default")) && (
+	<div
+		class:list={[
+			"flex flex-wrap items-center gap-x-5 gap-y-1 text-sm font-semibold",
+			dark ? "text-sky-300" : "text-sky-700",
+		]}
+	>
+		{url && (
+			<a class={link} href={url}>
+				{new URL(url).hostname}
+				<Icon
+					name="tabler:arrow-up-right"
+					class="size-4"
+					aria-hidden="true"
+				/>
+			</a>
+		)}
+		{github && (
+			<a class={link} href={`https://github.com/${github}`}>
+				<Icon
+					name="tabler:brand-github"
+					class="size-4"
+					aria-hidden="true"
+				/>
+				GitHub
+				{stars !== null && (
+					<span class="inline-flex items-center gap-1 font-normal">
+						<Icon
+							name="tabler:star"
+							class="size-3.5"
+							aria-hidden="true"
+						/>
+						{stars}
+					</span>
+				)}
+				<Icon
+					name="tabler:arrow-up-right"
+					class="size-4"
+					aria-hidden="true"
+				/>
+			</a>
+		)}
+		<slot />
+	</div>
+)}

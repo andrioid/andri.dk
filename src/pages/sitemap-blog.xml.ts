@@ -1,11 +1,17 @@
 import type { APIRoute } from "astro";
 import { getPosts } from "~/lib/cms";
+import { getProjectPages } from "~/lib/cms/projects";
 
-/** Enumerate on-demand blog routes that the build-time sitemap cannot discover. */
+/** Enumerate on-demand content routes that the build-time sitemap cannot discover. */
 export const GET: APIRoute = async ({ site }) => {
 	const posts = (await getPosts()).filter((post) => !post.data.draft);
-	const urls = posts.map((post) => {
-		const url = new URL(`/blog/${post.id}/`, site).href;
+	const projects = await getProjectPages();
+	const paths = [
+		...posts.map((post) => `/blog/${post.id}/`),
+		...projects.map(({ path }) => path),
+	];
+	const urls = paths.map((path) => {
+		const url = new URL(path, site).href;
 		const escapedUrl = url.replaceAll("&", "&amp;").replaceAll("<", "&lt;");
 		return `<url><loc>${escapedUrl}</loc></url>`;
 	});

@@ -6,7 +6,11 @@ import type { VFile } from "vfile";
  */
 export function blogEmbeds() {
 	return (tree: Root, file: VFile) => {
-		if (!file.path?.replaceAll("\\", "/").includes("src/content/blog/"))
+		if (
+			!/src\/content\/(blog|project)\//.test(
+				file.path?.replaceAll("\\", "/") ?? "",
+			)
+		)
 			return;
 		for (const [index, node] of tree.children.entries()) {
 			if (node.type === "code") {
