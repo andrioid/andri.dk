@@ -57,6 +57,8 @@ const en = {
 	"post.copied": "Copied",
 	"post.failed": "Copy failed",
 	"post.close": "Close",
+	"post.previousImage": "Previous image",
+	"post.nextImage": "Next image",
 	"post.zoom": "Enlarge image",
 	"post.thanks": "Thanks for reading!",
 };
@@ -118,6 +120,8 @@ const da = {
 	"post.copied": "Kopieret",
 	"post.failed": "Kopiering mislykkedes",
 	"post.close": "Luk",
+	"post.previousImage": "Forrige billede",
+	"post.nextImage": "Næste billede",
 	"post.zoom": "Forstør billede",
 	"post.thanks":
 		"Tak for at læse det jeg skriver. Jeg skriver selv mine artikler, uden AI hjælp og værdsætter dit feedback.",
@@ -178,6 +182,8 @@ const is = {
 	"post.copied": "Afritað",
 	"post.failed": "Afritun mistókst",
 	"post.close": "Loka",
+	"post.previousImage": "Fyrri mynd",
+	"post.nextImage": "Næsta mynd",
 	"post.zoom": "Stækka mynd",
 	"post.thanks": "Takk fyrir að lesa!",
 } satisfies Record<StringKey, string>;
