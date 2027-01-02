@@ -11,6 +11,8 @@ const { tags, icon } = project.data;
 ---
 
 <article
+	data-category={project.data.category}
+	data-status={project.data.status}
 	data-tags={JSON.stringify(tags)}
 	lang="en"
 	class="sm:grid sm:grid-cols-[4.5rem_1fr]"

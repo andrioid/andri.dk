@@ -1,6 +1,9 @@
 ---
 title: n8n-nodes-atproto
 category: tools
+status: paused
+yearStart: 2026
+monthStart: 5
 icon: affiliate
 github: andrioid/n8n-nodes-atproto
 tags: [n8n, atproto, typescript]

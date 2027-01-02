@@ -2,11 +2,12 @@
 import { Icon } from "astro-icon/components";
 import { t } from "~/lib/i18n";
 interface Props {
+	projects?: boolean;
 	search: string;
 	groupLabel: string;
 	tagLabel: string;
 }
-const { search, groupLabel, tagLabel } = Astro.props;
+const { projects, search, groupLabel, tagLabel } = Astro.props;
 const { locale } = Astro.locals;
 const control =
 	"min-h-12 min-w-0 rounded-lg border border-slate-400 bg-paper dark:border-rule-strong px-3 text-sm text-ink focus-visible:outline-2 focus-visible:outline-link";
@@ -23,18 +24,62 @@ const control =
 			class="absolute top-4 left-4 size-4 text-quiet"
 		/>
 		<input
+			name="q"
 			type="search"
 			aria-label={search}
 			placeholder={search}
 			class:list={[control, "w-full pl-10 placeholder:text-quiet"]}
 		/>
 	</label>
-	<select aria-label={groupLabel} name="group" class={control}>
+	<select
+		aria-label={groupLabel}
+		name={projects ? "category" : "group"}
+		class={control}
+	>
 		<option value="">{groupLabel}</option>
+		{projects &&
+			(["apps", "tools", "libraries"] as const).map((category) => (
+				<option value={category}>
+					{t(locale, `projects.${category}`)}
+				</option>
+			))}
 	</select>
 	<select aria-label={tagLabel} name="tag" class={control}>
 		<option value="">{tagLabel}</option>
 	</select>
+	{projects && (
+		<div class="col-span-full flex flex-wrap items-center justify-between gap-x-4">
+			<div
+				role="group"
+				aria-label={t(locale, "projects.status")}
+				class="flex flex-wrap gap-x-4 sm:gap-x-6"
+			>
+				{(["all", "active", "paused", "archived"] as const).map(
+					(value) => (
+						<label class="cursor-pointer">
+							<input
+								type="radio"
+								name="status"
+								value={value === "all" ? "" : value}
+								checked={value === "all"}
+								class="peer sr-only"
+							/>
+							<span class="inline-flex min-h-11 items-center border-b-2 border-transparent text-sm font-semibold text-muted hover:text-link peer-checked:border-link peer-checked:text-link peer-focus-visible:outline-2">
+								{t(locale, `projects.${value}`)}
+							</span>
+						</label>
+					),
+				)}
+			</div>
+			<button
+				type="reset"
+				hidden
+				class="cursor-pointer text-sm text-link hover:underline"
+			>
+				{t(locale, "index.reset")}
+			</button>
+		</div>
+	)}
 	<span
 		role="status"
 		class="sr-only"
@@ -42,16 +87,27 @@ const control =
 	></span>
 	<div data-empty hidden class="col-span-full py-8 text-center">
 		<p>{t(locale, "index.empty")}</p>
-		<button type="reset" class="mt-2 cursor-pointer text-link underline">
-			{t(locale, "index.reset")}
-		</button>
+		{!projects && (
+			<button
+				type="reset"
+				class="mt-2 cursor-pointer text-link underline"
+			>
+				{t(locale, "index.reset")}
+			</button>
+		)}
 	</div>
 </form>
 <script>
 	const listing = document.querySelector<HTMLElement>(".listing")!;
 	const form = listing.querySelector("form")!;
-	const search = form.querySelector("input")!;
+	const search = form.querySelector<HTMLInputElement>("input[type=search]")!;
 	const [group, tag] = form.querySelectorAll("select");
+	const projects = group.name === "category";
+	const radios = Array.from(
+		form.querySelectorAll<HTMLInputElement>('[name="status"]'),
+	);
+	const reset = form.querySelector("button")!;
+	const badges = listing.querySelectorAll<HTMLAnchorElement>("a[data-tag]");
 	const status = form.querySelector<HTMLElement>("[role=status]")!;
 	const empty = form.querySelector<HTMLElement>("[data-empty]")!;
 
@@ -61,7 +117,7 @@ const control =
 		listing.querySelectorAll("section"),
 		(section) => {
 			const name = section.querySelector("h2")!.textContent.trim();
-			group.add(new Option(name, name));
+			if (!projects) group.add(new Option(name, name));
 			const rows = Array.from(
 				section.querySelectorAll("article"),
 				(article) => {
@@ -73,13 +129,17 @@ const control =
 						article.querySelectorAll("h3, p, time"),
 						(node) => node.textContent.trim(),
 					);
-					const text = [name, ...content, ...topics]
+					const category = article.dataset.category ?? name;
+					const label = group.querySelector(
+						`option[value="${category}"]`,
+					)?.textContent;
+					const text = [name, label, ...content, ...topics]
 						.join(" ")
 						.toLowerCase();
-					return { article, topics, text };
+					return { article, topics, text, category };
 				},
 			);
-			return { section, name, rows };
+			return { section, rows };
 		},
 	);
 	for (const topic of [...tags].sort((a, b) => a.localeCompare(b)))
@@ -87,13 +147,26 @@ const control =
 
 	function filter() {
 		const query = search.value.trim().toLowerCase();
+		const selected = radios.find((r) => r.checked)?.value;
+		if (projects)
+			reset.hidden = !(
+				selected ||
+				search.value ||
+				group.value ||
+				tag.value
+			);
+		for (const badge of badges) {
+			if (badge.dataset.tag === tag.value)
+				badge.setAttribute("aria-current", "true");
+			else badge.removeAttribute("aria-current");
+		}
 		let count = 0;
-		for (const { section, name, rows } of groups) {
-			const selected = !group.value || group.value === name;
+		for (const { section, rows } of groups) {
 			let visible = 0;
-			for (const { article, topics, text } of rows) {
+			for (const { article, topics, text, category } of rows) {
 				article.hidden = !(
-					selected &&
+					(!group.value || group.value === category) &&
+					(!selected || article.dataset.status === selected) &&
 					(!tag.value || topics.includes(tag.value)) &&
 					text.includes(query)
 				);
@@ -105,13 +178,57 @@ const control =
 		empty.hidden = count > 0;
 		status.textContent = `${status.dataset.results}: ${count}`;
 	}
-	form.addEventListener("input", filter);
+
+	function update(replace = false) {
+		filter();
+		if (!projects) return;
+		const url = new URL(location.href);
+		for (const [key, value] of new FormData(form)) {
+			if (value) url.searchParams.set(key, String(value));
+			else url.searchParams.delete(key);
+		}
+		if (url.href === location.href) return;
+		if (replace) history.replaceState(history.state, "", url);
+		else history.pushState(history.state, "", url);
+	}
+
+	function restore() {
+		if (projects) {
+			const params = new URLSearchParams(location.search);
+			search.value = params.get("q") ?? "";
+			for (const field of [group, tag]) {
+				field.value = params.get(field.name) ?? "";
+				if (field.selectedIndex < 0) field.selectedIndex = 0;
+			}
+			const current =
+				radios.find((r) => r.value === params.get("status")) ??
+				radios[0];
+			current.checked = true;
+		}
+		filter();
+	}
+	for (const badge of badges) {
+		badge.addEventListener("click", (event) => {
+			if (
+				event.ctrlKey ||
+				event.metaKey ||
+				event.shiftKey ||
+				event.altKey
+			)
+				return;
+			event.preventDefault();
+			tag.value = badge.dataset.tag!;
+			update();
+		});
+	}
+	form.addEventListener("input", (event) => update(event.target === search));
 	form.addEventListener("submit", (event) => event.preventDefault());
 	form.addEventListener("reset", () => {
-		requestAnimationFrame(filter);
+		requestAnimationFrame(() => update());
 		search.focus();
 	});
-	window.addEventListener("pageshow", filter);
+	window.addEventListener("pageshow", restore);
+	if (projects) window.addEventListener("popstate", restore);
 	form.hidden = false;
-	filter();
+	restore();
 </script>

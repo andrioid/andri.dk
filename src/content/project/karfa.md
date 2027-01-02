@@ -1,6 +1,9 @@
 ---
 title: Karfa
 category: apps
+status: paused
+yearStart: 2026
+monthStart: 3
 icon: basket
 tags: [expo, react-native, typescript, react]
 ---

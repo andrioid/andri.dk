@@ -36,11 +36,10 @@ const projectCollection = defineCollection({
 		description: z.string().trim().min(1).optional(),
 		category: z.enum(["apps", "tools", "libraries"]).default("apps"),
 		icon: z.string().default("box"),
-		yearStart: z.number().optional(),
+		yearStart: z.number().int().optional(),
+		monthStart: z.number().int().min(1).max(12).optional(),
 		yearEnd: z.number().optional(),
-		status: z
-			.literal(["paused", "ongoing", "finished", "abandoned"])
-			.optional(),
+		status: z.enum(["active", "paused", "archived"]).optional(),
 		blogTag: z.string().optional(),
 		github: z.string().optional(),
 		tags: z.array(z.string()).optional(),
