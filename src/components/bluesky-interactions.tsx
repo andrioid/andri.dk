@@ -13,9 +13,9 @@ export function BlueSkyInteractions({ atUri }: Props) {
 	console.log("likes", likes);
 	return (
 		<section>
-			<hr className="text-gray-300 py-2" />
+			<hr className="text-rule py-2" />
 			<h3 className="leading-snug">Join the conversation</h3>
-			<p className="text-gray-700 text-sm">
+			<p className="text-ink text-sm">
 				Like or comment &nbsp;
 				<a
 					target="_blank"

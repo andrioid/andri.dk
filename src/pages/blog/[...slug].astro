@@ -88,7 +88,7 @@ const structuredData = {
 		>
 			<a
 				href="/blog/"
-				class="inline-flex items-center gap-2 text-sm font-semibold text-sky-700 hover:underline"
+				class="inline-flex items-center gap-2 text-sm font-semibold text-link hover:underline"
 			>
 				<span aria-hidden="true">←</span>
 				{t(locale, "home.allPosts")}
@@ -97,13 +97,13 @@ const structuredData = {
 		</div>
 		<Fragment slot="meta">
 			<div
-				class="mt-5 flex flex-wrap items-center gap-2 text-xs text-slate-600 sm:text-sm"
+				class="mt-5 flex flex-wrap items-center gap-2 text-xs text-muted sm:text-sm"
 				lang={locale}
 			>
 				<a
 					href="/about/"
 					rel="author"
-					class="font-semibold text-slate-800 hover:underline"
+					class="font-semibold text-ink hover:underline"
 				>
 					{site.author}
 				</a>
@@ -117,7 +117,7 @@ const structuredData = {
 					</span>
 				)}
 				{tags?.map((tag) => (
-					<span class="rounded bg-sky-50 px-2 py-1 text-xs font-medium text-sky-800">
+					<span class="rounded bg-tint px-2 py-1 text-xs font-medium text-link-strong">
 						{tag}
 					</span>
 				))}
@@ -126,7 +126,7 @@ const structuredData = {
 				<nav
 					lang={locale}
 					aria-labelledby="post-projects"
-					class="mt-2.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-[13px] leading-6 text-slate-600 sm:gap-x-3.5 sm:text-sm sm:leading-6"
+					class="mt-2.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-1 text-[13px] leading-6 text-muted sm:gap-x-3.5 sm:text-sm sm:leading-6"
 				>
 					<span id="post-projects">
 						{t(
@@ -148,7 +148,7 @@ const structuredData = {
 								</span>
 								<a
 									href={path}
-									class="inline-block font-semibold text-sky-700 underline-offset-4 hover:underline focus-visible:underline focus-visible:-outline-offset-1"
+									class="inline-block font-semibold text-link underline-offset-4 hover:underline focus-visible:underline focus-visible:-outline-offset-1"
 								>
 									{project.data.title}
 								</a>
@@ -163,8 +163,8 @@ const structuredData = {
 				<Content />
 			</BlogContent>
 		</div>
-		<footer class="mx-auto mt-10 w-[min(40rem,100%-2.5rem)] border-t border-slate-200 pt-6">
-			<p class="text-[0.9375rem] leading-relaxed text-slate-600 italic">
+		<footer class="mx-auto mt-10 w-[min(40rem,100%-2.5rem)] border-t border-rule pt-6">
+			<p class="text-[0.9375rem] leading-relaxed text-muted italic">
 				{minutes > 0 && language === "en"
 					? "Thank you for reading my blog-post. I write my own articles (typos and all), like a damn monkey without any artificial intelligence help. If you enjoyed it, or even if you hated it. I'd appreciate the feedback."
 					: t(language, "post.thanks")}

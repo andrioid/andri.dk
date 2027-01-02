@@ -9,7 +9,7 @@ interface Props {
 const { search, groupLabel, tagLabel } = Astro.props;
 const { locale } = Astro.locals;
 const control =
-	"min-h-12 min-w-0 rounded-lg border border-slate-300 bg-white px-3 text-sm text-slate-800 focus-visible:outline-2 focus-visible:outline-sky-700";
+	"min-h-12 min-w-0 rounded-lg border border-slate-400 bg-paper dark:border-rule-strong px-3 text-sm text-ink focus-visible:outline-2 focus-visible:outline-link";
 ---
 
 <form
@@ -20,13 +20,13 @@ const control =
 	<label class="relative col-span-2 sm:col-span-1">
 		<Icon
 			name="tabler:search"
-			class="absolute top-4 left-4 size-4 text-slate-500"
+			class="absolute top-4 left-4 size-4 text-quiet"
 		/>
 		<input
 			type="search"
 			aria-label={search}
 			placeholder={search}
-			class:list={[control, "w-full pl-10 placeholder:text-slate-500"]}
+			class:list={[control, "w-full pl-10 placeholder:text-quiet"]}
 		/>
 	</label>
 	<select aria-label={groupLabel} name="group" class={control}>
@@ -42,7 +42,7 @@ const control =
 	></span>
 	<div data-empty hidden class="col-span-full py-8 text-center">
 		<p>{t(locale, "index.empty")}</p>
-		<button type="reset" class="mt-2 cursor-pointer text-sky-700 underline">
+		<button type="reset" class="mt-2 cursor-pointer text-link underline">
 			{t(locale, "index.reset")}
 		</button>
 	</div>

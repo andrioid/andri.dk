@@ -28,7 +28,7 @@ const Content = description ? null : (await render(project)).Content;
 				{title}{" "}
 				<span
 					aria-hidden="true"
-					class={dark ? "text-sky-300" : "text-sky-700"}
+					class={dark ? "text-sky-300" : "text-link"}
 				>
 					→
 				</span>
@@ -42,7 +42,7 @@ const Content = description ? null : (await render(project)).Content;
 			"[&_a]:underline [&_a]:underline-offset-4",
 			dark
 				? "space-y-2 text-sm leading-relaxed text-sky-100/80 [&_a]:text-sky-300"
-				: "[&_a]:text-sky-700",
+				: "[&_a]:text-link",
 		]}
 	>
 		{Content ? <Content /> : <p>{description}</p>}
@@ -56,7 +56,7 @@ const Content = description ? null : (await render(project)).Content;
 						"rounded px-2 py-1 text-xs font-medium",
 						dark
 							? "bg-white/10 text-sky-100"
-							: "bg-slate-100 text-slate-600",
+							: "bg-panel text-muted",
 					]}
 				>
 					{tag}

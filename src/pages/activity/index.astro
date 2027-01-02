@@ -12,14 +12,14 @@ import IndexLayout from "~/layouts/index-layout.astro";
 	<a
 		slot="action"
 		href="/activity.xml"
-		class="inline-flex items-center gap-2 text-sm font-semibold text-sky-700"
+		class="inline-flex items-center gap-2 text-sm font-semibold text-link"
 	>
 		<Icon name="tabler:rss" class="size-4" /> RSS
 	</a>
 	<ActivityRail server:defer limit={60} tone="light">
 		<div
 			slot="fallback"
-			class="mx-auto max-w-[55.5rem] px-5 [&_span]:bg-slate-100"
+			class="mx-auto max-w-[55.5rem] px-5 [&_span]:bg-panel"
 		>
 			<ActivitySkeleton rows={8} />
 		</div>

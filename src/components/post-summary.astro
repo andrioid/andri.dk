@@ -18,7 +18,7 @@ const { locale } = Astro.locals;
 		</h3>
 		<PostLanguageFlag language={data.language} />
 		{data.draft && (
-			<span class="text-xs text-amber-800">
+			<span class="text-xs text-amber-800 dark:text-amber-300">
 				{t(locale, "post.draft")}
 			</span>
 		)}
@@ -27,7 +27,7 @@ const { locale } = Astro.locals;
 		<p lang={data.language}>{data.description}</p>
 	) : (
 		<details class="relative mt-2">
-			<summary class="w-fit cursor-pointer text-sm text-sky-700">
+			<summary class="w-fit cursor-pointer text-sm text-link">
 				{t(locale, "post.showDescription")}
 			</summary>
 			<p lang={data.language}>{data.description}</p>

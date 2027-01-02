@@ -79,7 +79,27 @@
 }
 
 :root {
+  color-scheme: light dark;
   --accent: #59b4ff;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+}
+
+@custom-variant dark {
+  &:where([data-theme="dark"] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme]) *) {
+      @slot;
+    }
+  }
 }
 
 /* The lettering decision. cv11 swaps Inter's double-storey `a` for a
@@ -103,6 +123,23 @@ re-tunes this too. Painting its own background makes it legible on both grounds.
 ::selection {
   background-color: oklch(from var(--accent) 80% c h);
   color: oklch(from var(--accent) 15% c h);
+}
+
+/* Reading and listing surfaces follow the device. Glass and fenced code
+   keep their own dark palettes in both modes. */
+@theme {
+  --color-paper: light-dark(white, #0b1624);
+  --color-subtle: light-dark(#f8fafc, #101f31);
+  --color-panel: light-dark(#f1f5f9, #162a40);
+  --color-tint: light-dark(#f0f9ff, #10314b);
+  --color-ink-strong: light-dark(#0f172a, #f1f5f9);
+  --color-ink: light-dark(#1f2937, #d9e4ef);
+  --color-muted: light-dark(#475569, #b6c7d9);
+  --color-quiet: light-dark(#64748b, #9bafc5);
+  --color-rule: light-dark(#e2e8f0, #26394d);
+  --color-rule-strong: light-dark(#cbd5e1, #607c98);
+  --color-link: light-dark(#0369a1, #7dd3fc);
+  --color-link-strong: light-dark(#075985, #bae6fd);
 }
 
 @theme inline {
@@ -162,7 +199,7 @@ re-tunes this too. Painting its own background makes it legible on both grounds.
     h2 {
       font-size: 1.375em;
       letter-spacing: -0.015em;
-      @apply mt-8 mb-3 border-b border-slate-300 pb-1 leading-[1.25];
+      @apply mt-8 mb-3 border-b border-rule-strong pb-1 leading-[1.25];
     }
 
     h3 {
@@ -208,15 +245,15 @@ re-tunes this too. Painting its own background makes it legible on both grounds.
 
     /* Links */
     a {
-      @apply text-sky-700 underline underline-offset-4 decoration-slate-300;
-      @apply hover:text-sky-800 hover:decoration-sky-400 transition-colors;
+      @apply text-link underline underline-offset-4 decoration-rule-strong;
+      @apply hover:text-link-strong hover:decoration-sky-400 transition-colors;
     }
 
     /* Inline code */
     code:not(pre code) {
       @apply rounded px-1.5 py-0.5 text-[1em] font-medium font-mono;
-      @apply bg-slate-100 text-slate-800;
-      @apply border border-slate-200;
+      @apply bg-panel text-ink;
+      @apply border border-rule;
     }
 
     /* Code blocks */
@@ -231,8 +268,8 @@ re-tunes this too. Painting its own background makes it legible on both grounds.
     /* Blockquotes */
     blockquote {
       @apply my-6 pl-4 pr-3 py-2 border-l-4 rounded-r-lg italic;
-      @apply border-slate-300 bg-slate-50/80;
-      @apply text-slate-700;
+      @apply border-rule-strong bg-subtle/80;
+      @apply text-ink;
     }
 
     blockquote p {
@@ -240,7 +277,7 @@ re-tunes this too. Painting its own background makes it legible on both grounds.
     }
 
     blockquote footer {
-      @apply mt-2 text-sm not-italic text-slate-500;
+      @apply mt-2 text-sm not-italic text-quiet;
     }
 
     /* Lists */
@@ -259,12 +296,12 @@ re-tunes this too. Painting its own background makes it legible on both grounds.
 
     /* HR */
     hr {
-      @apply my-10 border-0 h-px bg-gradient-to-r from-transparent via-slate-300/70 to-transparent;
+      @apply my-10 border-0 h-px bg-gradient-to-r from-transparent via-rule-strong/70 to-transparent;
     }
 
     /* Images & figures */
     img {
-      @apply block max-w-full rounded-xl shadow-sm my-4 border border-slate-200;
+      @apply block max-w-full rounded-xl shadow-sm my-4 border border-rule;
     }
 
     figure {
@@ -272,7 +309,7 @@ re-tunes this too. Painting its own background makes it legible on both grounds.
     }
 
     figcaption {
-      @apply mt-2 text-center text-sm text-slate-500;
+      @apply mt-2 text-center text-sm text-quiet;
       text-wrap: balance;
     }
 
@@ -284,16 +321,16 @@ re-tunes this too. Painting its own background makes it legible on both grounds.
     }
 
     thead th {
-      @apply bg-slate-50 text-slate-700 font-semibold;
-      @apply border-b border-slate-200 px-3 py-2;
+      @apply bg-subtle text-ink font-semibold;
+      @apply border-b border-rule px-3 py-2;
     }
 
     tbody tr {
-      @apply border-b border-slate-200;
+      @apply border-b border-rule;
     }
 
     tbody tr:nth-child(odd) {
-      @apply bg-slate-50/40;
+      @apply bg-subtle/40;
     }
 
     td {
@@ -303,7 +340,7 @@ re-tunes this too. Painting its own background makes it legible on both grounds.
     /* Small / captions */
     small,
     .small {
-      @apply text-xs text-slate-500;
+      @apply text-xs text-quiet;
     }
 
     /* Definition lists */
@@ -312,35 +349,35 @@ re-tunes this too. Painting its own background makes it legible on both grounds.
     }
 
     dt {
-      @apply font-semibold text-slate-900 mt-4;
+      @apply font-semibold text-ink-strong mt-4;
     }
 
     dd {
-      @apply ml-4 text-slate-700;
+      @apply ml-4 text-ink;
     }
 
     /* KBD */
     kbd {
       @apply inline-flex items-center gap-1 rounded-md border px-1.5 py-0.5 text-[0.8em] font-mono;
-      @apply border-slate-300 bg-white text-slate-700 shadow-sm;
+      @apply border-rule-strong bg-paper text-ink shadow-sm;
     }
 
     /* Highlight */
     mark {
-      @apply rounded px-1.5 py-0.5 bg-yellow-200/70;
+      @apply rounded px-1.5 py-0.5 bg-yellow-200/70 text-slate-900;
     }
 
     /* Details / summary */
     details {
-      @apply my-4 rounded-lg border border-slate-200 overflow-hidden;
+      @apply my-4 rounded-lg border border-rule overflow-hidden;
     }
 
     summary {
-      @apply cursor-pointer select-none px-4 py-3 bg-slate-50 font-medium;
+      @apply cursor-pointer select-none px-4 py-3 bg-subtle font-medium;
     }
 
     details[open] > summary {
-      @apply border-b border-slate-200;
+      @apply border-b border-rule;
     }
 
     details > *:not(summary) {
@@ -382,7 +419,7 @@ re-tunes this too. Painting its own background makes it legible on both grounds.
 
     /* Callouts */
     .callout {
-      @apply my-5 rounded-xl border px-4 py-3 bg-sky-50 border-sky-200;
+      @apply my-5 rounded-xl border px-4 py-3 bg-tint border-rule-strong;
     }
   }
 }

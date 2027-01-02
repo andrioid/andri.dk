@@ -1,5 +1,6 @@
 ---
 import { t } from "~/lib/i18n";
+import ThemeToggle from "~/components/theme-toggle.astro";
 import NavItem from "./NavItem.astro";
 
 const { locale } = Astro.locals;
@@ -21,3 +22,6 @@ const current = path.endsWith("/") ? path : `${path}/`;
 		{label}
 	</NavItem>
 ))}
+<li class="size-9">
+	<ThemeToggle />
+</li>

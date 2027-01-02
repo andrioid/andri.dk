@@ -14,24 +14,23 @@ const { title, description, lang, divider = false } = Astro.props;
 <PageContainer>
 	<article
 		lang={lang}
-		class="reading py-8 font-normal text-gray-800 sm:py-12"
+		class="reading py-8 font-normal dark:font-glass text-ink sm:py-12"
 	>
 		<header
 			class:list={[
 				"mx-auto w-[min(40rem,100%-2.5rem)]",
-				divider &&
-					"mb-6 border-b border-slate-200 pb-6 sm:mb-8 sm:pb-8",
+				divider && "mb-6 border-b border-rule pb-6 sm:mb-8 sm:pb-8",
 			]}
 		>
 			<slot name="before" />
 			<div class="flex items-center gap-3 sm:gap-4">
 				<slot name="icon" />
-				<h1 class="text-[2.0625rem] leading-[1.1] font-bold tracking-[-0.04em] text-balance wrap-anywhere text-slate-900 sm:text-[2.75rem]">
+				<h1 class="text-[2.0625rem] leading-[1.1] font-bold tracking-[-0.04em] text-balance wrap-anywhere text-ink-strong sm:text-[2.75rem]">
 					{title}
 				</h1>
 			</div>
 			{description && (
-				<p class="mt-4 text-lg leading-normal text-slate-600 sm:text-[1.3125rem]">
+				<p class="mt-4 text-lg leading-normal text-muted sm:text-[1.3125rem]">
 					{description}
 				</p>
 			)}
